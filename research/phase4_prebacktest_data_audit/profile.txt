@@ -1,0 +1,18 @@
+## /data/raw/prebacktest/usa100_clean.csv
+
+- Shape: 552,092 rows x 5 columns
+- Duplicate rows: 0
+- Candidate key columns (distinct == rows): timestamp
+
+| column | type | non-null | distinct | values |
+| --- | --- | --- | --- | --- |
+| timestamp | date-text | 100% | 552,092 | 2021-01-04 → 2026-06-25 |
+| open | number | 100% | 479,519 | 1.044e+04 → 3.075e+04, mean 1.749e+04 |
+| high | number | 100% | 444,132 | 1.046e+04 → 3.076e+04, mean 1.75e+04 |
+| low | number | 100% | 454,551 | 1.043e+04 → 3.074e+04, mean 1.749e+04 |
+| close | number | 100% | 460,658 | 1.044e+04 → 3.075e+04, mean 1.749e+04 |
+
+**Warnings:**
+
+- ⚠️ `timestamp` looks like dates stored as text; parse before time analysis
+

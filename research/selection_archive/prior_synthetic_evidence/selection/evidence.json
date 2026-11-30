@@ -1,0 +1,2115 @@
+{
+  "preregistration": {
+    "status": "frozen before simulation",
+    "seed": 20261019,
+    "market_data_access": "none",
+    "core": {
+      "rounds_per_case": 10000,
+      "candidate_count": 12,
+      "days": [
+        250,
+        500,
+        1000
+      ],
+      "noise": [
+        "normal",
+        "variance-standardized Student-t5 factors"
+      ],
+      "dependence": [
+        "independent",
+        "3 clusters of 4, within-cluster correlation 0.8"
+      ],
+      "edges": [
+        "all true annual Sharpe 0",
+        "first 4 candidates true annual Sharpe 1, remaining 8 zero"
+      ],
+      "daily_volatility": 0.01,
+      "annualization_days": 252
+    },
+    "null_reference": {
+      "rounds_per_case": 10000,
+      "independent_seed_stream": true,
+      "match_T_noise_and_cross_candidate_dependence": true,
+      "no_parameter_tuning": true
+    },
+    "diagnostics": [
+      "single planted annual Sharpe 1 at T500 normal independent",
+      "AR1 coefficient 0.3, null, T500 normal independent, deliberately evaluated against iid null reference"
+    ],
+    "selection": {
+      "rank_metric": "daily mean / sample standard deviation, annualized only for reporting",
+      "DSR": 0.95,
+      "PBO_max": 0.3,
+      "empirical_null_p_max": 0.05,
+      "CPCV_positive_paths_min": 4,
+      "CSCV_blocks": 10,
+      "CSCV_splits": 252,
+      "CPCV_groups": 6,
+      "CPCV_test_groups": 2,
+      "CPCV_splits": 15,
+      "CPCV_paths": 5,
+      "event_intervals": "[day, day+1), half-open",
+      "embargo_days": 5
+    },
+    "notes": [
+      "Synthetic planted-edge variants reuse the same noise for paired comparisons; rounds are independent within a case, not between edge cases.",
+      "DSR uses raw N=12 and observed cross-trial Sharpe variance; effective-N calculations are diagnostic only.",
+      "Full gate means DSR + PBO + null comparison + 4/5 positive CPCV paths; it is not an edge guarantee and excludes a real-market parameter-plateau assessment.",
+      "PBO and CPCV splits/paths are dependent; they do not multiply the independent sample size.",
+      "Five-day embargo is an illustrative policy, not a universal standard; overlapping five-day event purging is additionally unit-tested.",
+      "No cutoff will be optimized after viewing results; synthetic simulations do not consume the future real-strategy trial budget."
+    ]
+  },
+  "simulation_evaluations": 260000,
+  "null_reference_evaluations": 120000,
+  "case_count": 26,
+  "seconds": 182.45249962806702,
+  "results": [
+    {
+      "T": 250,
+      "noise": "normal",
+      "correlation": "independent",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 4524,
+        "percent": 45.24,
+        "MC95_percent": [
+          44.266482362075635,
+          46.2171733024132
+        ]
+      },
+      "DSR_pass": {
+        "count": 3,
+        "percent": 0.03,
+        "MC95_percent": [
+          0.010203219941781017,
+          0.08817357722363794
+        ]
+      },
+      "PBO_pass": {
+        "count": 2040,
+        "percent": 20.4,
+        "MC95_percent": [
+          19.621631517671307,
+          21.201101185872744
+        ]
+      },
+      "null_pass": {
+        "count": 532,
+        "percent": 5.319999999999999,
+        "MC95_percent": [
+          4.897028177457527,
+          5.7772859169461315
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3015,
+        "percent": 30.15,
+        "MC95_percent": [
+          29.258317064009447,
+          31.056927671306404
+        ]
+      },
+      "full_pass": {
+        "count": 2,
+        "percent": 0.02,
+        "MC95_percent": [
+          0.0054848927320857825,
+          0.0728995844007467
+        ]
+      },
+      "winner_SR_median": 1.5924793987762604,
+      "DSR_median": 0.4935748534927614,
+      "PBO_median": 0.498015873015873,
+      "mean_OOS_rank_median": 6.361111111111111,
+      "IS_SR_median": 2.3119310387448273,
+      "OOS_SR_median": -0.10170524411059079,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.6343994651642602,
+        -0.07469307610694872,
+        1.7824200143489062
+      ],
+      "minTRL_sufficient_percent": 0.03
+    },
+    {
+      "T": 250,
+      "noise": "normal",
+      "correlation": "independent",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 8000,
+        "percent": 80.0,
+        "MC95_percent": [
+          79.20456034485616,
+          80.77239975290325
+        ]
+      },
+      "DSR_pass": {
+        "count": 73,
+        "percent": 0.73,
+        "MC95_percent": [
+          0.5810351168746255,
+          0.9168040825718463
+        ]
+      },
+      "PBO_pass": {
+        "count": 3377,
+        "percent": 33.77,
+        "MC95_percent": [
+          32.84947199889555,
+          34.702992588216595
+        ]
+      },
+      "null_pass": {
+        "count": 2100,
+        "percent": 21.0,
+        "MC95_percent": [
+          20.212902085768196,
+          21.80936981973104
+        ]
+      },
+      "CPCV_pass": {
+        "count": 5343,
+        "percent": 53.43,
+        "MC95_percent": [
+          52.451196333736995,
+          54.406169437440155
+        ]
+      },
+      "full_pass": {
+        "count": 71,
+        "percent": 0.7100000000000001,
+        "MC95_percent": [
+          0.5633116021239762,
+          0.8945429572573226
+        ]
+      },
+      "winner_SR_median": 2.1407601232290117,
+      "DSR_median": 0.6303675658633365,
+      "PBO_median": 0.3968253968253968,
+      "mean_OOS_rank_median": 7.134920634920635,
+      "IS_SR_median": 2.794206530153372,
+      "OOS_SR_median": 0.5256301302844915,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.0462939220499607,
+        0.6025698045122204,
+        2.527829650005628
+      ],
+      "minTRL_sufficient_percent": 0.73
+    },
+    {
+      "T": 250,
+      "noise": "normal",
+      "correlation": "clustered",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 2734,
+        "percent": 27.339999999999996,
+        "MC95_percent": [
+          26.475261166243108,
+          28.222141639915936
+        ]
+      },
+      "DSR_pass": {
+        "count": 18,
+        "percent": 0.18,
+        "MC95_percent": [
+          0.11389279915130562,
+          0.28436879850291025
+        ]
+      },
+      "PBO_pass": {
+        "count": 2245,
+        "percent": 22.45,
+        "MC95_percent": [
+          21.642867640044074,
+          23.27829067018021
+        ]
+      },
+      "null_pass": {
+        "count": 460,
+        "percent": 4.6,
+        "MC95_percent": [
+          4.20655912573404,
+          5.028307926323395
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3432,
+        "percent": 34.32,
+        "MC95_percent": [
+          33.39563331548084,
+          35.25640887342356
+        ]
+      },
+      "full_pass": {
+        "count": 5,
+        "percent": 0.05,
+        "MC95_percent": [
+          0.021358842616382576,
+          0.11700259461420931
+        ]
+      },
+      "winner_SR_median": 1.2261145308279937,
+      "DSR_median": 0.4575455727486336,
+      "PBO_median": 0.5079365079365079,
+      "mean_OOS_rank_median": 6.345238095238095,
+      "IS_SR_median": 1.7811299609246034,
+      "OOS_SR_median": -0.09184395932237997,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.5774221402501676,
+        -0.04020358341059091,
+        1.6314009038099309
+      ],
+      "minTRL_sufficient_percent": 0.18
+    },
+    {
+      "T": 250,
+      "noise": "normal",
+      "correlation": "clustered",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 5299,
+        "percent": 52.99,
+        "MC95_percent": [
+          52.010810812441036,
+          53.96689287730232
+        ]
+      },
+      "DSR_pass": {
+        "count": 71,
+        "percent": 0.7100000000000001,
+        "MC95_percent": [
+          0.5633116021239762,
+          0.8945429572573226
+        ]
+      },
+      "PBO_pass": {
+        "count": 3364,
+        "percent": 33.64,
+        "MC95_percent": [
+          32.72039972480495,
+          34.57216470188358
+        ]
+      },
+      "null_pass": {
+        "count": 1605,
+        "percent": 16.05,
+        "MC95_percent": [
+          15.343614475522827,
+          16.78245901384611
+        ]
+      },
+      "CPCV_pass": {
+        "count": 5456,
+        "percent": 54.559999999999995,
+        "MC95_percent": [
+          53.58253677406219,
+          55.53396116079723
+        ]
+      },
+      "full_pass": {
+        "count": 32,
+        "percent": 0.32,
+        "MC95_percent": [
+          0.2267713853791498,
+          0.4513826927312767
+        ]
+      },
+      "winner_SR_median": 1.7187645703534438,
+      "DSR_median": 0.578933252098841,
+      "PBO_median": 0.42857142857142855,
+      "mean_OOS_rank_median": 6.932539682539683,
+      "IS_SR_median": 2.231525164693334,
+      "OOS_SR_median": 0.44406932801710053,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.0839710675750713,
+        0.568526021853518,
+        2.296991145063384
+      ],
+      "minTRL_sufficient_percent": 0.7100000000000001
+    },
+    {
+      "T": 250,
+      "noise": "t5",
+      "correlation": "independent",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 4754,
+        "percent": 47.54,
+        "MC95_percent": [
+          46.562336944172166,
+          48.519552327811546
+        ]
+      },
+      "DSR_pass": {
+        "count": 7,
+        "percent": 0.06999999999999999,
+        "MC95_percent": [
+          0.03391263316879598,
+          0.14443344412696885
+        ]
+      },
+      "PBO_pass": {
+        "count": 1971,
+        "percent": 19.71,
+        "MC95_percent": [
+          18.94200395443382,
+          20.50125866686177
+        ]
+      },
+      "null_pass": {
+        "count": 453,
+        "percent": 4.53,
+        "MC95_percent": [
+          4.139568097178173,
+          4.955352714651156
+        ]
+      },
+      "CPCV_pass": {
+        "count": 2983,
+        "percent": 29.830000000000002,
+        "MC95_percent": [
+          28.94117719015451,
+          30.734313304118576
+        ]
+      },
+      "full_pass": {
+        "count": 7,
+        "percent": 0.06999999999999999,
+        "MC95_percent": [
+          0.03391263316879598,
+          0.14443344412696885
+        ]
+      },
+      "winner_SR_median": 1.6001598917364657,
+      "DSR_median": 0.49371057756519976,
+      "PBO_median": 0.503968253968254,
+      "mean_OOS_rank_median": 6.331349206349206,
+      "IS_SR_median": 2.314330866110862,
+      "OOS_SR_median": -0.10294605032101806,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.6189026668903328,
+        -0.08114574782327369,
+        1.7711646746595273
+      ],
+      "minTRL_sufficient_percent": 0.06999999999999999
+    },
+    {
+      "T": 250,
+      "noise": "t5",
+      "correlation": "independent",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 8059,
+        "percent": 80.58999999999999,
+        "MC95_percent": [
+          79.80313533018489,
+          81.35337164949712
+        ]
+      },
+      "DSR_pass": {
+        "count": 75,
+        "percent": 0.75,
+        "MC95_percent": [
+          0.5987897888436751,
+          0.9390340506679695
+        ]
+      },
+      "PBO_pass": {
+        "count": 3352,
+        "percent": 33.52,
+        "MC95_percent": [
+          32.60126305064189,
+          34.4513935356556
+        ]
+      },
+      "null_pass": {
+        "count": 2149,
+        "percent": 21.490000000000002,
+        "MC95_percent": [
+          20.695966932395457,
+          22.305928654700523
+        ]
+      },
+      "CPCV_pass": {
+        "count": 5383,
+        "percent": 53.83,
+        "MC95_percent": [
+          52.85161308922501,
+          54.80544548325561
+        ]
+      },
+      "full_pass": {
+        "count": 71,
+        "percent": 0.7100000000000001,
+        "MC95_percent": [
+          0.5633116021239762,
+          0.8945429572573226
+        ]
+      },
+      "winner_SR_median": 2.141334829148218,
+      "DSR_median": 0.6326813944317415,
+      "PBO_median": 0.4007936507936508,
+      "mean_OOS_rank_median": 7.115079365079365,
+      "IS_SR_median": 2.8077550919890424,
+      "OOS_SR_median": 0.5311689110275001,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.0252665741465972,
+        0.6085754703523589,
+        2.5592914541225853
+      ],
+      "minTRL_sufficient_percent": 0.75
+    },
+    {
+      "T": 250,
+      "noise": "t5",
+      "correlation": "clustered",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 2794,
+        "percent": 27.939999999999998,
+        "MC95_percent": [
+          27.06915460190086,
+          28.82778740621338
+        ]
+      },
+      "DSR_pass": {
+        "count": 19,
+        "percent": 0.19,
+        "MC95_percent": [
+          0.12167441596287057,
+          0.2965795017239319
+        ]
+      },
+      "PBO_pass": {
+        "count": 2295,
+        "percent": 22.95,
+        "MC95_percent": [
+          22.13629295507368,
+          23.78448135677992
+        ]
+      },
+      "null_pass": {
+        "count": 493,
+        "percent": 4.93,
+        "MC95_percent": [
+          4.522715614597423,
+          5.371897998535363
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3392,
+        "percent": 33.92,
+        "MC95_percent": [
+          32.99841126639923,
+          34.85393812120172
+        ]
+      },
+      "full_pass": {
+        "count": 8,
+        "percent": 0.08,
+        "MC95_percent": [
+          0.04054337198968799,
+          0.1577950253386633
+        ]
+      },
+      "winner_SR_median": 1.221773544439736,
+      "DSR_median": 0.45420191081961936,
+      "PBO_median": 0.5119047619047619,
+      "mean_OOS_rank_median": 6.337301587301587,
+      "IS_SR_median": 1.777962776075866,
+      "OOS_SR_median": -0.09648781758218858,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.5981207126260337,
+        -0.06407212848751073,
+        1.6153813902273133
+      ],
+      "minTRL_sufficient_percent": 0.19
+    },
+    {
+      "T": 250,
+      "noise": "t5",
+      "correlation": "clustered",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 5293,
+        "percent": 52.93,
+        "MC95_percent": [
+          51.95076415230885,
+          53.90698561723898
+        ]
+      },
+      "DSR_pass": {
+        "count": 82,
+        "percent": 0.8200000000000001,
+        "MC95_percent": [
+          0.6611596600786797,
+          1.0166104196610706
+        ]
+      },
+      "PBO_pass": {
+        "count": 3332,
+        "percent": 33.32,
+        "MC95_percent": [
+          32.402716831763,
+          34.25009335388276
+        ]
+      },
+      "null_pass": {
+        "count": 1722,
+        "percent": 17.22,
+        "MC95_percent": [
+          16.492629889319666,
+          17.97254504386189
+        ]
+      },
+      "CPCV_pass": {
+        "count": 5421,
+        "percent": 54.21,
+        "MC95_percent": [
+          53.23206758051137,
+          55.18469915320755
+        ]
+      },
+      "full_pass": {
+        "count": 37,
+        "percent": 0.37,
+        "MC95_percent": [
+          0.2685648037750953,
+          0.5095508744982635
+        ]
+      },
+      "winner_SR_median": 1.716136725920204,
+      "DSR_median": 0.5745733438010368,
+      "PBO_median": 0.42857142857142855,
+      "mean_OOS_rank_median": 6.9523809523809526,
+      "IS_SR_median": 2.233404065145219,
+      "OOS_SR_median": 0.4397051946733066,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.1122717704407683,
+        0.558278608153907,
+        2.31541893426934
+      ],
+      "minTRL_sufficient_percent": 0.8200000000000001
+    },
+    {
+      "T": 500,
+      "noise": "normal",
+      "correlation": "independent",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 4674,
+        "percent": 46.739999999999995,
+        "MC95_percent": [
+          45.76354200416741,
+          47.71896166520938
+        ]
+      },
+      "DSR_pass": {
+        "count": 6,
+        "percent": 0.06,
+        "MC95_percent": [
+          0.02750134763309977,
+          0.13085240963007858
+        ]
+      },
+      "PBO_pass": {
+        "count": 2098,
+        "percent": 20.979999999999997,
+        "MC95_percent": [
+          20.193188818336374,
+          21.78909844709769
+        ]
+      },
+      "null_pass": {
+        "count": 518,
+        "percent": 5.18,
+        "MC95_percent": [
+          4.762580193687199,
+          5.6318414202602485
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3057,
+        "percent": 30.570000000000004,
+        "MC95_percent": [
+          29.674641810723024,
+          31.480280365961466
+        ]
+      },
+      "full_pass": {
+        "count": 6,
+        "percent": 0.06,
+        "MC95_percent": [
+          0.02750134763309977,
+          0.13085240963007858
+        ]
+      },
+      "winner_SR_median": 1.1353314209784071,
+      "DSR_median": 0.49649597950608815,
+      "PBO_median": 0.49603174603174605,
+      "mean_OOS_rank_median": 6.373015873015873,
+      "IS_SR_median": 1.635010172602551,
+      "OOS_SR_median": -0.06276889975538755,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.1437903612062195,
+        -0.04148989380975245,
+        1.2869863215656046
+      ],
+      "minTRL_sufficient_percent": 0.06
+    },
+    {
+      "T": 500,
+      "noise": "normal",
+      "correlation": "independent",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 9219,
+        "percent": 92.19000000000001,
+        "MC95_percent": [
+          91.64773562078712,
+          92.6998625966952
+        ]
+      },
+      "DSR_pass": {
+        "count": 162,
+        "percent": 1.6199999999999999,
+        "MC95_percent": [
+          1.390494978185447,
+          1.88666070416122
+        ]
+      },
+      "PBO_pass": {
+        "count": 4906,
+        "percent": 49.059999999999995,
+        "MC95_percent": [
+          48.08074023797392,
+          50.03998167896293
+        ]
+      },
+      "null_pass": {
+        "count": 4178,
+        "percent": 41.78,
+        "MC95_percent": [
+          40.81668880834637,
+          42.749624124867545
+        ]
+      },
+      "CPCV_pass": {
+        "count": 6884,
+        "percent": 68.84,
+        "MC95_percent": [
+          67.92515887473822,
+          69.7403720666547
+        ]
+      },
+      "full_pass": {
+        "count": 159,
+        "percent": 1.59,
+        "MC95_percent": [
+          1.3627631643843863,
+          1.854415557864522
+        ]
+      },
+      "winner_SR_median": 1.7598164475937392,
+      "DSR_median": 0.6941693340464139,
+      "PBO_median": 0.3055555555555556,
+      "mean_OOS_rank_median": 7.869047619047619,
+      "IS_SR_median": 2.1713963216768533,
+      "OOS_SR_median": 0.6892737974143814,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.44767611742739916,
+        0.7743902722984595,
+        2.168400505120595
+      ],
+      "minTRL_sufficient_percent": 1.6199999999999999
+    },
+    {
+      "T": 500,
+      "noise": "normal",
+      "correlation": "independent",
+      "edge": "single_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 6714,
+        "percent": 67.14,
+        "MC95_percent": [
+          66.21296818337528,
+          68.05386835247793
+        ]
+      },
+      "DSR_pass": {
+        "count": 58,
+        "percent": 0.58,
+        "MC95_percent": [
+          0.44896765795761767,
+          0.7489867410000569
+        ]
+      },
+      "PBO_pass": {
+        "count": 3423,
+        "percent": 34.23,
+        "MC95_percent": [
+          33.30625194962284,
+          35.165859358988286
+        ]
+      },
+      "null_pass": {
+        "count": 1575,
+        "percent": 15.75,
+        "MC95_percent": [
+          15.049208801063251,
+          16.47709508732809
+        ]
+      },
+      "CPCV_pass": {
+        "count": 4687,
+        "percent": 46.87,
+        "MC95_percent": [
+          45.893329030700414,
+          47.84907479910001
+        ]
+      },
+      "full_pass": {
+        "count": 58,
+        "percent": 0.58,
+        "MC95_percent": [
+          0.44896765795761767,
+          0.7489867410000569
+        ]
+      },
+      "winner_SR_median": 1.3617790227046067,
+      "DSR_median": 0.5703192957069989,
+      "PBO_median": 0.4007936507936508,
+      "mean_OOS_rank_median": 7.123015873015873,
+      "IS_SR_median": 1.8073866523492639,
+      "OOS_SR_median": 0.2140609977457163,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.9016372092278536,
+        0.2964715407440893,
+        1.7913500791439891
+      ],
+      "minTRL_sufficient_percent": 0.58
+    },
+    {
+      "T": 500,
+      "noise": "normal",
+      "correlation": "independent",
+      "edge": "null",
+      "ar1": 0.3,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 7702,
+        "percent": 77.02,
+        "MC95_percent": [
+          76.18515247460027,
+          77.83409625344837
+        ]
+      },
+      "DSR_pass": {
+        "count": 74,
+        "percent": 0.74,
+        "MC95_percent": [
+          0.5899086359582839,
+          0.9279228835207743
+        ]
+      },
+      "PBO_pass": {
+        "count": 2161,
+        "percent": 21.61,
+        "MC95_percent": [
+          20.81429454735095,
+          22.427508880136063
+        ]
+      },
+      "null_pass": {
+        "count": 2879,
+        "percent": 28.79,
+        "MC95_percent": [
+          27.91083677843757,
+          29.685452432446517
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3089,
+        "percent": 30.89,
+        "MC95_percent": [
+          29.991900963872652,
+          31.802775453854604
+        ]
+      },
+      "full_pass": {
+        "count": 63,
+        "percent": 0.63,
+        "MC95_percent": [
+          0.4927565458326495,
+          0.8051594532879576
+        ]
+      },
+      "winner_SR_median": 1.5466035199528654,
+      "DSR_median": 0.4959613534520446,
+      "PBO_median": 0.49206349206349204,
+      "mean_OOS_rank_median": 6.416666666666667,
+      "IS_SR_median": 2.2279659161656413,
+      "OOS_SR_median": -0.07076696775597738,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.5547325287805454,
+        -0.05453167468876535,
+        1.7569204589469134
+      ],
+      "minTRL_sufficient_percent": 0.74
+    },
+    {
+      "T": 500,
+      "noise": "normal",
+      "correlation": "clustered",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 2933,
+        "percent": 29.330000000000002,
+        "MC95_percent": [
+          28.4457511418026,
+          30.230123350841165
+        ]
+      },
+      "DSR_pass": {
+        "count": 16,
+        "percent": 0.16,
+        "MC95_percent": [
+          0.09851326596934779,
+          0.25976369161969526
+        ]
+      },
+      "PBO_pass": {
+        "count": 2421,
+        "percent": 24.21,
+        "MC95_percent": [
+          23.380446689141333,
+          25.059359946818166
+        ]
+      },
+      "null_pass": {
+        "count": 498,
+        "percent": 4.9799999999999995,
+        "MC95_percent": [
+          4.570665130975951,
+          5.423910082319767
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3602,
+        "percent": 36.02,
+        "MC95_percent": [
+          35.08463669355278,
+          36.96609990089133
+        ]
+      },
+      "full_pass": {
+        "count": 5,
+        "percent": 0.05,
+        "MC95_percent": [
+          0.021358842616382576,
+          0.11700259461420931
+        ]
+      },
+      "winner_SR_median": 0.8821741580936338,
+      "DSR_median": 0.461465745683534,
+      "PBO_median": 0.49603174603174605,
+      "mean_OOS_rank_median": 6.426587301587302,
+      "IS_SR_median": 1.2686829602968897,
+      "OOS_SR_median": -0.04114455510792661,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.1173771195423972,
+        -0.006358235132192863,
+        1.184027043780791
+      ],
+      "minTRL_sufficient_percent": 0.16
+    },
+    {
+      "T": 500,
+      "noise": "normal",
+      "correlation": "clustered",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 6763,
+        "percent": 67.63,
+        "MC95_percent": [
+          66.70633939825801,
+          68.54012081919194
+        ]
+      },
+      "DSR_pass": {
+        "count": 146,
+        "percent": 1.46,
+        "MC95_percent": [
+          1.242858335998111,
+          1.7144202258271728
+        ]
+      },
+      "PBO_pass": {
+        "count": 4377,
+        "percent": 43.769999999999996,
+        "MC95_percent": [
+          42.80023102720292,
+          44.74455359249569
+        ]
+      },
+      "null_pass": {
+        "count": 2797,
+        "percent": 27.97,
+        "MC95_percent": [
+          27.098854428011204,
+          28.858064540200797
+        ]
+      },
+      "CPCV_pass": {
+        "count": 6645,
+        "percent": 66.45,
+        "MC95_percent": [
+          65.51841304506402,
+          67.3689534085407
+        ]
+      },
+      "full_pass": {
+        "count": 72,
+        "percent": 0.72,
+        "MC95_percent": [
+          0.5721693857721178,
+          0.9056774936417673
+        ]
+      },
+      "winner_SR_median": 1.4267726609731526,
+      "DSR_median": 0.6224475607979761,
+      "PBO_median": 0.34523809523809523,
+      "mean_OOS_rank_median": 7.529761904761905,
+      "IS_SR_median": 1.7479745682981849,
+      "OOS_SR_median": 0.5833820714279752,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.5560975222598641,
+        0.7133396179836926,
+        1.928815393636937
+      ],
+      "minTRL_sufficient_percent": 1.46
+    },
+    {
+      "T": 500,
+      "noise": "t5",
+      "correlation": "independent",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 4578,
+        "percent": 45.78,
+        "MC95_percent": [
+          44.805321258723104,
+          46.75791968752539
+        ]
+      },
+      "DSR_pass": {
+        "count": 3,
+        "percent": 0.03,
+        "MC95_percent": [
+          0.010203219941781017,
+          0.08817357722363794
+        ]
+      },
+      "PBO_pass": {
+        "count": 1954,
+        "percent": 19.54,
+        "MC95_percent": [
+          18.774615774610346,
+          20.32877740613127
+        ]
+      },
+      "null_pass": {
+        "count": 530,
+        "percent": 5.3,
+        "MC95_percent": [
+          4.8778160614320125,
+          5.756513392906474
+        ]
+      },
+      "CPCV_pass": {
+        "count": 2971,
+        "percent": 29.709999999999997,
+        "MC95_percent": [
+          28.82226321022244,
+          30.613319443659602
+        ]
+      },
+      "full_pass": {
+        "count": 3,
+        "percent": 0.03,
+        "MC95_percent": [
+          0.010203219941781017,
+          0.08817357722363794
+        ]
+      },
+      "winner_SR_median": 1.120768647411014,
+      "DSR_median": 0.49244971680401195,
+      "PBO_median": 0.49603174603174605,
+      "mean_OOS_rank_median": 6.357142857142857,
+      "IS_SR_median": 1.6230328375996028,
+      "OOS_SR_median": -0.08059748301044425,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.1513596384139524,
+        -0.06170777395327125,
+        1.2473929490771134
+      ],
+      "minTRL_sufficient_percent": 0.03
+    },
+    {
+      "T": 500,
+      "noise": "t5",
+      "correlation": "independent",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 9192,
+        "percent": 91.92,
+        "MC95_percent": [
+          91.36961828309468,
+          92.4381872935078
+        ]
+      },
+      "DSR_pass": {
+        "count": 186,
+        "percent": 1.8599999999999999,
+        "MC95_percent": [
+          1.613086102428395,
+          2.143885260700347
+        ]
+      },
+      "PBO_pass": {
+        "count": 4843,
+        "percent": 48.43,
+        "MC95_percent": [
+          47.45129201128718,
+          49.40991374359673
+        ]
+      },
+      "null_pass": {
+        "count": 4224,
+        "percent": 42.24,
+        "MC95_percent": [
+          41.275053515193946,
+          43.210906139518954
+        ]
+      },
+      "CPCV_pass": {
+        "count": 6932,
+        "percent": 69.32000000000001,
+        "MC95_percent": [
+          68.40885618636469,
+          70.21630611659239
+        ]
+      },
+      "full_pass": {
+        "count": 178,
+        "percent": 1.78,
+        "MC95_percent": [
+          1.5387513024217672,
+          2.0582815004462836
+        ]
+      },
+      "winner_SR_median": 1.758953039994869,
+      "DSR_median": 0.6927689212613952,
+      "PBO_median": 0.30952380952380953,
+      "mean_OOS_rank_median": 7.811507936507937,
+      "IS_SR_median": 2.1724475261731784,
+      "OOS_SR_median": 0.6796222383267263,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.4513456363255041,
+        0.7616454210966317,
+        2.1325837610963316
+      ],
+      "minTRL_sufficient_percent": 1.8599999999999999
+    },
+    {
+      "T": 500,
+      "noise": "t5",
+      "correlation": "clustered",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 2890,
+        "percent": 28.9,
+        "MC95_percent": [
+          28.019788423137403,
+          29.796416308105133
+        ]
+      },
+      "DSR_pass": {
+        "count": 16,
+        "percent": 0.16,
+        "MC95_percent": [
+          0.09851326596934779,
+          0.25976369161969526
+        ]
+      },
+      "PBO_pass": {
+        "count": 2315,
+        "percent": 23.150000000000002,
+        "MC95_percent": [
+          22.333709385557952,
+          23.986911326947382
+        ]
+      },
+      "null_pass": {
+        "count": 499,
+        "percent": 4.99,
+        "MC95_percent": [
+          4.580256463405874,
+          5.4343110699224315
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3402,
+        "percent": 34.02,
+        "MC95_percent": [
+          33.097709881553804,
+          34.95456270637302
+        ]
+      },
+      "full_pass": {
+        "count": 6,
+        "percent": 0.06,
+        "MC95_percent": [
+          0.02750134763309977,
+          0.13085240963007858
+        ]
+      },
+      "winner_SR_median": 0.8763179742375833,
+      "DSR_median": 0.4550390042491187,
+      "PBO_median": 0.503968253968254,
+      "mean_OOS_rank_median": 6.384920634920635,
+      "IS_SR_median": 1.2623305853118043,
+      "OOS_SR_median": -0.05987784720289073,
+      "pooled_CPCV_path_SR_quantiles": [
+        -1.132803161623441,
+        -0.0326867967340451,
+        1.1706289042638722
+      ],
+      "minTRL_sufficient_percent": 0.16
+    },
+    {
+      "T": 500,
+      "noise": "t5",
+      "correlation": "clustered",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 6775,
+        "percent": 67.75,
+        "MC95_percent": [
+          66.82718244732145,
+          68.65918561051953
+        ]
+      },
+      "DSR_pass": {
+        "count": 141,
+        "percent": 1.41,
+        "MC95_percent": [
+          1.1968644299765752,
+          1.6604525316857763
+        ]
+      },
+      "PBO_pass": {
+        "count": 4416,
+        "percent": 44.16,
+        "MC95_percent": [
+          43.18915238976313,
+          45.13533271120635
+        ]
+      },
+      "null_pass": {
+        "count": 2921,
+        "percent": 29.21,
+        "MC95_percent": [
+          28.32686812031941,
+          30.109098531933316
+        ]
+      },
+      "CPCV_pass": {
+        "count": 6599,
+        "percent": 65.99000000000001,
+        "MC95_percent": [
+          65.05549954477566,
+          66.9122201873301
+        ]
+      },
+      "full_pass": {
+        "count": 75,
+        "percent": 0.75,
+        "MC95_percent": [
+          0.5987897888436751,
+          0.9390340506679695
+        ]
+      },
+      "winner_SR_median": 1.4286536390510784,
+      "DSR_median": 0.6231802861201261,
+      "PBO_median": 0.34523809523809523,
+      "mean_OOS_rank_median": 7.5396825396825395,
+      "IS_SR_median": 1.7506181294204475,
+      "OOS_SR_median": 0.5864718688780428,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.5617053955846762,
+        0.7222449680329077,
+        1.9378986803246445
+      ],
+      "minTRL_sufficient_percent": 1.41
+    },
+    {
+      "T": 1000,
+      "noise": "normal",
+      "correlation": "independent",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 4619,
+        "percent": 46.19,
+        "MC95_percent": [
+          45.21451681807168,
+          47.16840924951286
+        ]
+      },
+      "DSR_pass": {
+        "count": 4,
+        "percent": 0.04,
+        "MC95_percent": [
+          0.015556283662307489,
+          0.10281283353569792
+        ]
+      },
+      "PBO_pass": {
+        "count": 2060,
+        "percent": 20.599999999999998,
+        "MC95_percent": [
+          19.81869220854945,
+          21.403886895646327
+        ]
+      },
+      "null_pass": {
+        "count": 517,
+        "percent": 5.17,
+        "MC95_percent": [
+          4.752980093219833,
+          5.62144920069503
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3043,
+        "percent": 30.43,
+        "MC95_percent": [
+          29.535857029404667,
+          31.33917266682361
+        ]
+      },
+      "full_pass": {
+        "count": 4,
+        "percent": 0.04,
+        "MC95_percent": [
+          0.015556283662307489,
+          0.10281283353569792
+        ]
+      },
+      "winner_SR_median": 0.7986013704249533,
+      "DSR_median": 0.49659503129096993,
+      "PBO_median": 0.49206349206349204,
+      "mean_OOS_rank_median": 6.400793650793651,
+      "IS_SR_median": 1.1487534498597025,
+      "OOS_SR_median": -0.04200734054728593,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.8213420870920792,
+        -0.034057475991169775,
+        0.929034485025332
+      ],
+      "minTRL_sufficient_percent": 0.04
+    },
+    {
+      "T": 1000,
+      "noise": "normal",
+      "correlation": "independent",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 9880,
+        "percent": 98.8,
+        "MC95_percent": [
+          98.56706937299376,
+          98.9954523860282
+        ]
+      },
+      "DSR_pass": {
+        "count": 463,
+        "percent": 4.63,
+        "MC95_percent": [
+          4.235277568717738,
+          5.059566443437455
+        ]
+      },
+      "PBO_pass": {
+        "count": 7121,
+        "percent": 71.21,
+        "MC95_percent": [
+          70.31454756755346,
+          72.08916322156243
+        ]
+      },
+      "null_pass": {
+        "count": 7100,
+        "percent": 71.0,
+        "MC95_percent": [
+          70.10271296165904,
+          71.88115910677254
+        ]
+      },
+      "CPCV_pass": {
+        "count": 8686,
+        "percent": 86.86,
+        "MC95_percent": [
+          86.18367273483123,
+          87.5080189052825
+        ]
+      },
+      "full_pass": {
+        "count": 451,
+        "percent": 4.51,
+        "MC95_percent": [
+          4.120432664892541,
+          4.934503506871614
+        ]
+      },
+      "winner_SR_median": 1.511453702415246,
+      "DSR_median": 0.7654047846486841,
+      "PBO_median": 0.1865079365079365,
+      "mean_OOS_rank_median": 8.791666666666668,
+      "IS_SR_median": 1.7679581203395813,
+      "OOS_SR_median": 0.8256956858923341,
+      "pooled_CPCV_path_SR_quantiles": [
+        0.016934623183924444,
+        0.8931708294228109,
+        1.825742989246068
+      ],
+      "minTRL_sufficient_percent": 4.63
+    },
+    {
+      "T": 1000,
+      "noise": "normal",
+      "correlation": "clustered",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 2875,
+        "percent": 28.749999999999996,
+        "MC95_percent": [
+          27.87121957985607,
+          29.645100350897675
+        ]
+      },
+      "DSR_pass": {
+        "count": 10,
+        "percent": 0.1,
+        "MC95_percent": [
+          0.05432859864972466,
+          0.1839944387437996
+        ]
+      },
+      "PBO_pass": {
+        "count": 2338,
+        "percent": 23.380000000000003,
+        "MC95_percent": [
+          22.56077053008672,
+          24.219673543168103
+        ]
+      },
+      "null_pass": {
+        "count": 500,
+        "percent": 5.0,
+        "MC95_percent": [
+          4.589848269058478,
+          5.444711584302415
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3510,
+        "percent": 35.099999999999994,
+        "MC95_percent": [
+          34.17042633632199,
+          36.04101681512416
+        ]
+      },
+      "full_pass": {
+        "count": 3,
+        "percent": 0.03,
+        "MC95_percent": [
+          0.010203219941781017,
+          0.08817357722363794
+        ]
+      },
+      "winner_SR_median": 0.6227928662945168,
+      "DSR_median": 0.4599280914950828,
+      "PBO_median": 0.503968253968254,
+      "mean_OOS_rank_median": 6.388888888888889,
+      "IS_SR_median": 0.8919649940833747,
+      "OOS_SR_median": -0.0367742009305244,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.7959598510068965,
+        -0.01715052968045424,
+        0.8265227686488061
+      ],
+      "minTRL_sufficient_percent": 0.1
+    },
+    {
+      "T": 1000,
+      "noise": "normal",
+      "correlation": "clustered",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 8386,
+        "percent": 83.86,
+        "MC95_percent": [
+          83.12594926956291,
+          84.56804636077487
+        ]
+      },
+      "DSR_pass": {
+        "count": 263,
+        "percent": 2.63,
+        "MC95_percent": [
+          2.3340779696836926,
+          2.962302035954208
+        ]
+      },
+      "PBO_pass": {
+        "count": 6093,
+        "percent": 60.92999999999999,
+        "MC95_percent": [
+          59.9696966195082,
+          61.881909176108806
+        ]
+      },
+      "null_pass": {
+        "count": 5071,
+        "percent": 50.71,
+        "MC95_percent": [
+          49.73003229255396,
+          51.68942242975968
+        ]
+      },
+      "CPCV_pass": {
+        "count": 8118,
+        "percent": 81.17999999999999,
+        "MC95_percent": [
+          80.40198581996466,
+          81.93406804163992
+        ]
+      },
+      "full_pass": {
+        "count": 185,
+        "percent": 1.8499999999999999,
+        "MC95_percent": [
+          1.6037871857846653,
+          2.1331918573114903
+        ]
+      },
+      "winner_SR_median": 1.2531033969105656,
+      "DSR_median": 0.6869416181394288,
+      "PBO_median": 0.21825396825396826,
+      "mean_OOS_rank_median": 8.551587301587302,
+      "IS_SR_median": 1.4367581155850042,
+      "OOS_SR_median": 0.732568799600255,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.13593281403935112,
+        0.8731064274913629,
+        1.6848407402079362
+      ],
+      "minTRL_sufficient_percent": 2.63
+    },
+    {
+      "T": 1000,
+      "noise": "t5",
+      "correlation": "independent",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 4649,
+        "percent": 46.489999999999995,
+        "MC95_percent": [
+          45.51397029974174,
+          47.468725368820394
+        ]
+      },
+      "DSR_pass": {
+        "count": 10,
+        "percent": 0.1,
+        "MC95_percent": [
+          0.05432859864972466,
+          0.1839944387437996
+        ]
+      },
+      "PBO_pass": {
+        "count": 2039,
+        "percent": 20.39,
+        "MC95_percent": [
+          19.611779265981653,
+          21.19096111752981
+        ]
+      },
+      "null_pass": {
+        "count": 464,
+        "percent": 4.64,
+        "MC95_percent": [
+          4.244851437936255,
+          5.069984894251524
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3045,
+        "percent": 30.45,
+        "MC95_percent": [
+          29.555682824387613,
+          31.359331511905836
+        ]
+      },
+      "full_pass": {
+        "count": 10,
+        "percent": 0.1,
+        "MC95_percent": [
+          0.05432859864972466,
+          0.1839944387437996
+        ]
+      },
+      "winner_SR_median": 0.7992344965544935,
+      "DSR_median": 0.49324301124658043,
+      "PBO_median": 0.5,
+      "mean_OOS_rank_median": 6.376984126984127,
+      "IS_SR_median": 1.151380071693259,
+      "OOS_SR_median": -0.047216992171413785,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.8103710038507342,
+        -0.03303719510132102,
+        0.8975162192562625
+      ],
+      "minTRL_sufficient_percent": 0.1
+    },
+    {
+      "T": 1000,
+      "noise": "t5",
+      "correlation": "independent",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 9882,
+        "percent": 98.82,
+        "MC95_percent": [
+          98.58881833673648,
+          99.01368806235064
+        ]
+      },
+      "DSR_pass": {
+        "count": 518,
+        "percent": 5.18,
+        "MC95_percent": [
+          4.762580193687199,
+          5.6318414202602485
+        ]
+      },
+      "PBO_pass": {
+        "count": 7031,
+        "percent": 70.30999999999999,
+        "MC95_percent": [
+          69.40684691738196,
+          71.19755506880115
+        ]
+      },
+      "null_pass": {
+        "count": 7105,
+        "percent": 71.05,
+        "MC95_percent": [
+          70.15314767066896,
+          71.93068599792556
+        ]
+      },
+      "CPCV_pass": {
+        "count": 8710,
+        "percent": 87.1,
+        "MC95_percent": [
+          86.42874552693725,
+          87.74276179395855
+        ]
+      },
+      "full_pass": {
+        "count": 505,
+        "percent": 5.050000000000001,
+        "MC95_percent": [
+          4.637814348931281,
+          5.496707104592545
+        ]
+      },
+      "winner_SR_median": 1.5113172441964327,
+      "DSR_median": 0.7686646984893586,
+      "PBO_median": 0.19047619047619047,
+      "mean_OOS_rank_median": 8.76984126984127,
+      "IS_SR_median": 1.7670328895281049,
+      "OOS_SR_median": 0.8225195690185036,
+      "pooled_CPCV_path_SR_quantiles": [
+        0.01962302880010562,
+        0.8934632963733343,
+        1.8259425859985867
+      ],
+      "minTRL_sufficient_percent": 5.18
+    },
+    {
+      "T": 1000,
+      "noise": "t5",
+      "correlation": "clustered",
+      "edge": "null",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 2865,
+        "percent": 28.65,
+        "MC95_percent": [
+          27.77218028268631,
+          29.54421644774157
+        ]
+      },
+      "DSR_pass": {
+        "count": 12,
+        "percent": 0.12,
+        "MC95_percent": [
+          0.06866043187699608,
+          0.20964724558170106
+        ]
+      },
+      "PBO_pass": {
+        "count": 2379,
+        "percent": 23.79,
+        "MC95_percent": [
+          22.96561620003117,
+          24.634512994559692
+        ]
+      },
+      "null_pass": {
+        "count": 551,
+        "percent": 5.510000000000001,
+        "MC95_percent": [
+          5.079628235660827,
+          5.974539939361975
+        ]
+      },
+      "CPCV_pass": {
+        "count": 3489,
+        "percent": 34.89,
+        "MC95_percent": [
+          33.96180108155448,
+          35.82980334920735
+        ]
+      },
+      "full_pass": {
+        "count": 1,
+        "percent": 0.01,
+        "MC95_percent": [
+          0.0017652673601122363,
+          0.05662688974013379
+        ]
+      },
+      "winner_SR_median": 0.6174414176729865,
+      "DSR_median": 0.45156450244127655,
+      "PBO_median": 0.503968253968254,
+      "mean_OOS_rank_median": 6.380952380952381,
+      "IS_SR_median": 0.8862459405335188,
+      "OOS_SR_median": -0.03740359196213995,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.7988292752185709,
+        -0.018994846658587278,
+        0.8299300471077876
+      ],
+      "minTRL_sufficient_percent": 0.12
+    },
+    {
+      "T": 1000,
+      "noise": "t5",
+      "correlation": "clustered",
+      "edge": "plateau_SR1",
+      "ar1": 0.0,
+      "rounds": 10000,
+      "naive_pass": {
+        "count": 8341,
+        "percent": 83.41,
+        "MC95_percent": [
+          82.66810906139506,
+          84.12623216747632
+        ]
+      },
+      "DSR_pass": {
+        "count": 242,
+        "percent": 2.42,
+        "MC95_percent": [
+          2.1365877393778256,
+          2.7399535455757587
+        ]
+      },
+      "PBO_pass": {
+        "count": 6049,
+        "percent": 60.49,
+        "MC95_percent": [
+          59.52797554524187,
+          61.44396816894133
+        ]
+      },
+      "null_pass": {
+        "count": 5087,
+        "percent": 50.870000000000005,
+        "MC95_percent": [
+          49.89002037841065,
+          51.84931146442439
+        ]
+      },
+      "CPCV_pass": {
+        "count": 8160,
+        "percent": 81.6,
+        "MC95_percent": [
+          80.82845946499448,
+          82.34727183797874
+        ]
+      },
+      "full_pass": {
+        "count": 154,
+        "percent": 1.54,
+        "MC95_percent": [
+          1.3165934022359624,
+          1.800623719850013
+        ]
+      },
+      "winner_SR_median": 1.2426407006852735,
+      "DSR_median": 0.6791097122261874,
+      "PBO_median": 0.21428571428571427,
+      "mean_OOS_rank_median": 8.527777777777779,
+      "IS_SR_median": 1.430151387467967,
+      "OOS_SR_median": 0.7248625964904578,
+      "pooled_CPCV_path_SR_quantiles": [
+        -0.13748377507618326,
+        0.8582439933722312,
+        1.6746358091391647
+      ],
+      "minTRL_sufficient_percent": 2.42
+    }
+  ],
+  "null_reference": [
+    {
+      "T": 250,
+      "noise": "normal",
+      "correlation": "independent",
+      "rounds": 10000,
+      "mean_max_SR": 1.6378062059500358,
+      "null_winner_SR95": 2.656088456905357
+    },
+    {
+      "T": 250,
+      "noise": "normal",
+      "correlation": "clustered",
+      "rounds": 10000,
+      "mean_max_SR": 1.2731179987986043,
+      "null_winner_SR95": 2.512531401074302
+    },
+    {
+      "T": 250,
+      "noise": "t5",
+      "correlation": "independent",
+      "rounds": 10000,
+      "mean_max_SR": 1.6461072149898697,
+      "null_winner_SR95": 2.6669770176399465
+    },
+    {
+      "T": 250,
+      "noise": "t5",
+      "correlation": "clustered",
+      "rounds": 10000,
+      "mean_max_SR": 1.268705467707828,
+      "null_winner_SR95": 2.499666438481029
+    },
+    {
+      "T": 500,
+      "noise": "normal",
+      "correlation": "independent",
+      "rounds": 10000,
+      "mean_max_SR": 1.1578593626159972,
+      "null_winner_SR95": 1.8616511823920097
+    },
+    {
+      "T": 500,
+      "noise": "normal",
+      "correlation": "clustered",
+      "rounds": 10000,
+      "mean_max_SR": 0.9020584478440943,
+      "null_winner_SR95": 1.7850689037485643
+    },
+    {
+      "T": 500,
+      "noise": "t5",
+      "correlation": "independent",
+      "rounds": 10000,
+      "mean_max_SR": 1.1537172379367027,
+      "null_winner_SR95": 1.8496902715393457
+    },
+    {
+      "T": 500,
+      "noise": "t5",
+      "correlation": "clustered",
+      "rounds": 10000,
+      "mean_max_SR": 0.9051492431614627,
+      "null_winner_SR95": 1.7535220808760814
+    },
+    {
+      "T": 1000,
+      "noise": "normal",
+      "correlation": "independent",
+      "rounds": 10000,
+      "mean_max_SR": 0.8214843472408375,
+      "null_winner_SR95": 1.3222574191774046
+    },
+    {
+      "T": 1000,
+      "noise": "normal",
+      "correlation": "clustered",
+      "rounds": 10000,
+      "mean_max_SR": 0.635846412438632,
+      "null_winner_SR95": 1.244204342545122
+    },
+    {
+      "T": 1000,
+      "noise": "t5",
+      "correlation": "independent",
+      "rounds": 10000,
+      "mean_max_SR": 0.8174038876162852,
+      "null_winner_SR95": 1.3211718840477384
+    },
+    {
+      "T": 1000,
+      "noise": "t5",
+      "correlation": "clustered",
+      "rounds": 10000,
+      "mean_max_SR": 0.6281860184014464,
+      "null_winner_SR95": 1.233422963672663
+    }
+  ],
+  "minimum_lengths": [
+    {
+      "annual_SR": 0.5,
+      "PSR0_95_days": 2730,
+      "expected_null_max_only_days": 2795,
+      "DSR95_null_variance_approx_days": 11046,
+      "FWER5_critical_signal_days": 6975
+    },
+    {
+      "annual_SR": 1,
+      "PSR0_95_days": 685,
+      "expected_null_max_only_days": 700,
+      "DSR95_null_variance_approx_days": 2765,
+      "FWER5_critical_signal_days": 1745
+    },
+    {
+      "annual_SR": 1.5,
+      "PSR0_95_days": 306,
+      "expected_null_max_only_days": 312,
+      "DSR95_null_variance_approx_days": 1231,
+      "FWER5_critical_signal_days": 776
+    },
+    {
+      "annual_SR": 2,
+      "PSR0_95_days": 173,
+      "expected_null_max_only_days": 176,
+      "DSR95_null_variance_approx_days": 694,
+      "FWER5_critical_signal_days": 437
+    }
+  ],
+  "expected_max_constant": 1.6648113879749364,
+  "correlation_diagnostics": [
+    {
+      "dependence": "independent",
+      "connected_components_abs_corr_at_least_point7": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "spectral_participation_ratio": 11.856123333610164,
+      "raw_trials": 12,
+      "note": "Heuristic sensitivity diagnostics; neither replaces the raw trial count in the decision gate."
+    },
+    {
+      "dependence": "clustered",
+      "connected_components_abs_corr_at_least_point7": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "spectral_participation_ratio": 4.094722513454826,
+      "raw_trials": 12,
+      "note": "Heuristic sensitivity diagnostics; neither replaces the raw trial count in the decision gate."
+    }
+  ],
+  "checks": [
+    "CSCV agrees with independent raw-row loop",
+    "CPCV path scores agree with independent row concatenation",
+    "Sharpe invariant to positive currency/return rescaling",
+    "Sharpe annualization conversion",
+    "PSR normal approximation matches direct normal CDF",
+    "Zero SR against zero benchmark gives PSR .5",
+    "Pearson normal kurtosis factor is 1+SR^2/2",
+    "Expected-max trial penalty positive",
+    "Five-day overlapping-event purge leaves zero train/test interval overlaps",
+    "All 15 CPCV splits enforce the five-day embargo",
+    "Strong planted plateau produces low PBO",
+    "MinTRL inversion recovers the 95% z threshold",
+    "Exactly 10,000 independent-null evaluation rounds at headline sample length",
+    "Full gate headline independently recomputed from individual statistics",
+    "Every scenario has the preregistered 10,000 rounds",
+    "No missing finite decision statistics",
+    "DSR matches independent Python statistics/moment calculation",
+    "Strong annual-SR10 plateau passes the full statistical gate"
+  ],
+  "limitations": [
+    "Synthetic returns, not market observations: no evidence about real strategy profitability.",
+    "Core cases are stationary iid through time; AR(1) is one deliberately misspecified-null stress only.",
+    "Fat-tail case uses independent standardized t5 factors; clustered marginals are factor mixtures.",
+    "Daily returns are treated as already net of costs; no broker spreads, slippage, latency or prop rules modeled.",
+    "Four planted candidate means are equal; not a realistic parameter surface, and not a test of actual plateau robustness.",
+    "CSCV and CPCV paths are dependent; pooled quantiles are not independent forward histories.",
+    "DSR normal approximation and observed cross-trial variance can be miscalibrated with correlated trials or small samples.",
+    "CPCV reselects a strategy using training data only; this tests a selection pipeline, not one frozen winning candidate.",
+    "PSR/DSR are frequentist normal-approximation statistics, not a Bayesian probability of future profit.",
+    "Minimum lengths assume 252 iid normal daily observations/year; no sample-length rule guarantees an edge."
+  ],
+  "comparison_plan": [
+    {
+      "grain": "sample length",
+      "population": "normal independent, no AR; 10,000 rounds per edge case",
+      "unit": "percent of research rounds",
+      "finding": "Full checks reduce false approvals but often miss a true annual-SR1 plateau in short samples.",
+      "derivation": "pass counts / 10000",
+      "disposition": "chart",
+      "reason": "Show false discovery versus detection tradeoff at all three sample lengths."
+    },
+    {
+      "grain": "noise and candidate dependence",
+      "population": "all core scenarios",
+      "unit": "percent and annual Sharpe",
+      "finding": "Sensitivity to tail shape and correlation",
+      "derivation": "same gate per scenario",
+      "disposition": "table",
+      "reason": "Compact ranges and opposing detection changes; full rows downloadable."
+    },
+    {
+      "grain": "claimed true Sharpe",
+      "population": "iid normal thought experiment, raw N12",
+      "unit": "days and years",
+      "finding": "Weaker edges need substantially more independent observations.",
+      "derivation": "PSR/DSR equation inversion",
+      "disposition": "table",
+      "reason": "Illustrative sample-length math, not observed real strategy data."
+    },
+    {
+      "grain": "CPCV paths",
+      "population": "each scenario's dependent paths",
+      "unit": "annual Sharpe",
+      "finding": "OOS dispersion rather than one lucky score",
+      "derivation": "10th/50th/90th percentile across 50000 dependent path scores",
+      "disposition": "table",
+      "reason": "Unsupported distribution geometry not needed; quantiles retain uncertainty."
+    }
+  ],
+  "implementation_positive_control": {
+    "positive_control_annual_SR": 10,
+    "DSR": 0.9997253658722562,
+    "PBO": 0.0,
+    "full_pass": true,
+    "note": "A unit-test extreme signal, not a realistic target or part of power estimates."
+  }
+}

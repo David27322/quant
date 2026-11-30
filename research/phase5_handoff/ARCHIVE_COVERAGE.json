@@ -1,0 +1,48 @@
+{
+  "archives": {
+    "development_backtest_evidence_v1.zip": {
+      "sha256": "cade0abed7e76dd950fce384a5bef79cb623b50580036fac0b85505d886b5f5d",
+      "files": 105,
+      "spec_files": [
+        "raw/spec/frozen_spec.json",
+        "analysis/original_tests/spec/frozen_spec.json"
+      ],
+      "ledger_files": [
+        "analysis/trades_2x_all_sessions.csv",
+        "analysis/trades_3x_all_sessions.csv",
+        "analysis/trades_base_all_sessions.csv",
+        "analysis/trades_overlay_all_sessions.csv"
+      ]
+    },
+    "opening_gap_final_round_evidence_v1.zip": {
+      "sha256": "1ec112f6aa193678bb1e810ef02d2ae5585966aa5167ef49e7260705e96ee954",
+      "files": 82,
+      "spec_files": [
+        "final_round/PREREGISTRATION.md",
+        "raw/spec/frozen_spec.json"
+      ],
+      "ledger_files": [
+        "final_round/trades_2x.csv",
+        "final_round/trades_3x.csv",
+        "final_round/trades_base.csv",
+        "final_round/trades_overlay.csv"
+      ]
+    },
+    "calendar_flow_final_round.zip": {
+      "sha256": "1eccc4ec4af32680164834ba66ee91d238607ea91bec316e5fb1c1eeed9aded6",
+      "files": 103,
+      "spec_files": [
+        "analysis/month_end_round/PREREGISTRATION.md",
+        "raw/spec/frozen_spec.json"
+      ],
+      "ledger_files": [
+        "analysis/month_end_round/trades_2x.csv",
+        "analysis/month_end_round/trades_3x.csv",
+        "analysis/month_end_round/trades_base.csv",
+        "analysis/month_end_round/trades_overlay.csv"
+      ]
+    }
+  },
+  "different_content_overlaps": [],
+  "note": "Preserve differing overlapping versions separately; do not blindly overwrite."
+}

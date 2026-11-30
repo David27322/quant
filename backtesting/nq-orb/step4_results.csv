@@ -1,6 +1,3 @@
-variant,trades,win_rate,net_pnl,return_pct,sharpe,max_dd_pct,max_dd_usd,avg_win,avg_loss
-V1 Classic,763,55.6,91758.0,91.76,0.585,59.81,88134.0,2373.33,-2697.74
-V3 VWAP,511,49.1,-50224,-50.22,-0.324,61.77,78670,-,-
-V4 ATR,748,52.8,221553.0,221.55,0.813,66.57,123584.0,3304.23,-3069.74
-
-
+version https://git-lfs.github.com/spec/v1
+oid sha256:bb019e44f2986fcefc6c70951ef2a4693368e371a351ae587e18f4e62dd54374
+size 292

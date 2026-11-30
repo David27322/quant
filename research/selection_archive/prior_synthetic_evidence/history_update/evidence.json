@@ -1,0 +1,106 @@
+{
+  "design": {
+    "frozen_before_run": true,
+    "seed": 20261020,
+    "research_rounds": 1000000,
+    "local_trial_counts": [
+      4,
+      12,
+      16
+    ],
+    "null": "independent standard-normal evidence scores for zero-edge candidates; known-variance iid normal idealization",
+    "shared_scores_across_counts": true,
+    "single_test_level": 0.05,
+    "familywise_level": 0.05,
+    "reporting_sample_length_days": 500,
+    "annualization_days": 252,
+    "market_data_access": "none",
+    "historical_trials": {
+      "ORB": {
+        "count_at_least": 3,
+        "reviewed_window": "Dec 2022 through Dec 2025",
+        "opening_range": "09:30-10:00 America/New_York baseline",
+        "reason_dropped": "unknown"
+      },
+      "FHM": {
+        "count_at_least": 1,
+        "reviewed_window": "2021-01-01 through 2026-06-26",
+        "optimization_reported": false
+      }
+    },
+    "recommended_budget": "12 total locally counted trials: 4 historical plus at most 8 new; effective independence unknown",
+    "limits": "This is a null search-count sensitivity calculation, not actual DSR/PBO/CPCV for old strategies; their return series are unavailable."
+  },
+  "results": [
+    {
+      "local_trials": 4,
+      "rounds": 1000000,
+      "naive_false_approval_count": 186231,
+      "naive_false_approval_percent": 18.6231,
+      "exact_naive_false_approval_percent": 18.549375000000012,
+      "adjusted_false_approval_count": 49963,
+      "adjusted_false_approval_percent": 4.9963,
+      "max_null_score_95": 2.234002475225013,
+      "simulated_max_score_95": 2.233645927736302,
+      "mean_null_winner_annual_SR_at_500_days": 0.7316843116016285,
+      "null_winner_annual_SR95_at_500_days": 1.5859844254887838,
+      "illustrative_DSR95_annual_SR1_days": 1837,
+      "illustrative_DSR95_annual_SR1_years": 7.2896825396825395
+    },
+    {
+      "local_trials": 12,
+      "rounds": 1000000,
+      "naive_false_approval_count": 458760,
+      "naive_false_approval_percent": 45.876,
+      "exact_naive_false_approval_percent": 45.96399123373634,
+      "adjusted_false_approval_count": 49826,
+      "adjusted_false_approval_percent": 4.982600000000001,
+      "max_null_score_95": 2.630312646175006,
+      "simulated_max_score_95": 2.6291041860918805,
+      "mean_null_winner_annual_SR_at_500_days": 1.15611422546398,
+      "null_winner_annual_SR95_at_500_days": 1.8673367363120645,
+      "illustrative_DSR95_annual_SR1_days": 2765,
+      "illustrative_DSR95_annual_SR1_years": 10.972222222222221
+    },
+    {
+      "local_trials": 16,
+      "rounds": 1000000,
+      "naive_false_approval_count": 559342,
+      "naive_false_approval_percent": 55.934200000000004,
+      "exact_naive_false_approval_percent": 55.98733313482347,
+      "adjusted_false_approval_count": 49830,
+      "adjusted_false_approval_percent": 4.983,
+      "max_null_score_95": 2.726479369483704,
+      "simulated_max_score_95": 2.7253774910598985,
+      "mean_null_winner_annual_SR_at_500_days": 1.2532019951143802,
+      "null_winner_annual_SR95_at_500_days": 1.9356083372208874,
+      "illustrative_DSR95_annual_SR1_days": 2996,
+      "illustrative_DSR95_annual_SR1_years": 11.88888888888889
+    }
+  ],
+  "checks": [
+    "N=4 uncorrected: Monte Carlo within five binomial standard errors of exact probability",
+    "N=4 familywise_adjusted: Monte Carlo within five binomial standard errors of exact probability",
+    "N=4: maximum-CDF quantile independently reproduces .95",
+    "N=12 uncorrected: Monte Carlo within five binomial standard errors of exact probability",
+    "N=12 familywise_adjusted: Monte Carlo within five binomial standard errors of exact probability",
+    "N=12: maximum-CDF quantile independently reproduces .95",
+    "N=16 uncorrected: Monte Carlo within five binomial standard errors of exact probability",
+    "N=16 familywise_adjusted: Monte Carlo within five binomial standard errors of exact probability",
+    "N=16: maximum-CDF quantile independently reproduces .95",
+    "Exact false-discovery probability increases with the trial count",
+    "Headline N12 count cross-checked by any-test flag rather than maximum"
+  ],
+  "limitation": "Idealized known-variance normal scores, independent between candidates. These are not PSR/DSR rejection rates from estimated real returns, and do not measure strategy profitability. Shared scores make count scenarios paired, not independent. Historical returns and correlations are unavailable; 12 is a conservative raw-count planning choice, not an exact independent-trial estimate.",
+  "comparison_plan": [
+    {
+      "grain": "trial budget",
+      "population": "one million synthetic null researchers, independent normal test scores",
+      "unit": "percent of research rounds",
+      "finding": "Uncorrected false discoveries increase with trial count; retain old trials in the budget.",
+      "derivation": "rounds with at least one score above the single-test 95th percentile / 1,000,000",
+      "disposition": "chart",
+      "reason": "One compact comparison explains the choice to cap total rather than new trials."
+    }
+  ]
+}

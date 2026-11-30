@@ -1,0 +1,46 @@
+{
+  "calendar_integrity": {
+    "cash_rows_total": 534450,
+    "dates": [
+      "2021-01-04",
+      "2026-06-25"
+    ],
+    "expected_cash_rows_total": 534450,
+    "file_rows_unique": [
+      391
+    ],
+    "rows": 1412
+  },
+  "calendar_ledger_means_net_R": {
+    "2x": {
+      "TOM-L1-F2": 0.00425715,
+      "TOM-L1-F3": 0.01648937,
+      "TOM-L2-F2": -0.03891616,
+      "TOM-L2-F3": -0.0203805
+    },
+    "3x": {
+      "TOM-L1-F2": -0.01371544,
+      "TOM-L1-F3": -0.00200098,
+      "TOM-L2-F2": -0.05650243,
+      "TOM-L2-F3": -0.03845953
+    },
+    "base": {
+      "TOM-L1-F2": 0.02297872,
+      "TOM-L1-F3": 0.03576719,
+      "TOM-L2-F2": -0.02057454,
+      "TOM-L2-F3": -0.0015166
+    }
+  },
+  "classification_counts": {
+    "negative estimated base economics": 10,
+    "positive base and 2x, insufficient qualification": 4,
+    "positive base, negative 2x stress": 2
+  },
+  "provenance": {
+    "calendar_ledgers": "/data/phase5_audit/extracted/calendar/analysis/month_end_round/trades_{base,2x,3x}.csv",
+    "classification": "/data/phase5_audit/extracted/audit/decision_audit_restored/rejection_classification.csv",
+    "method": "Independent pandas aggregation and assertions; archived strategy engines were not executed.",
+    "session_audit": "/data/phase5_audit/extracted/development/raw/audit/session_audit.csv"
+  },
+  "qualification_reversal_count": 0
+}

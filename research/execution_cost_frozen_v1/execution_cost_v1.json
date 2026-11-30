@@ -1,0 +1,112 @@
+{
+  "version": "execution-cost-v1",
+  "status": "Frozen provisional research assumptions; not a calibrated tail/execution model",
+  "does_not_change_eight_candidates": true,
+  "user_inputs": {
+    "source": "User supplied three-day spread summary and one of three trade journals",
+    "spread_points": {
+      "typical": 1.6,
+      "reported_mean": 1.7884,
+      "rounded_mean": 1.8,
+      "reported_sample_p99": 2.1,
+      "sample_days": 3
+    },
+    "commission_USD_per_lot": 0,
+    "commission_verification": "User reports FundedNext confirms indices commission zero; not independently reverified here",
+    "fill_points_trade1": {
+      "sell": 29312.53,
+      "cover": 29321.63,
+      "lots": 0.01
+    },
+    "reported_trade_price_changes_points": [
+      -9.1,
+      3.25,
+      9.57
+    ],
+    "four_quote_deviations_points": [
+      0.63,
+      0.62,
+      -0.74,
+      -1.5
+    ],
+    "two_documented_order_latencies_ms": [
+      365.245,
+      237.803
+    ],
+    "reported_all_orders_latency_mean_ms": 258.8,
+    "not_estimated": [
+      "unbiased signed adverse slippage",
+      "latency distribution or tail",
+      "confidence interval for population p99 spread",
+      "market impact at larger size"
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "Base",
+      "multiplier": 1,
+      "spread_points": 1.8,
+      "adverse_slippage_points_per_fill": 1.0,
+      "commission_USD_per_lot": 0,
+      "reference_round_trip_friction_points": 3.8
+    },
+    {
+      "name": "2\u00d7 stress",
+      "multiplier": 2,
+      "spread_points": 3.6,
+      "adverse_slippage_points_per_fill": 2.0,
+      "commission_USD_per_lot": 0,
+      "reference_round_trip_friction_points": 7.6
+    },
+    {
+      "name": "3\u00d7 stress",
+      "multiplier": 3,
+      "spread_points": 5.4,
+      "adverse_slippage_points_per_fill": 3.0,
+      "commission_USD_per_lot": 0,
+      "reference_round_trip_friction_points": 11.4
+    }
+  ],
+  "cautious_normal_overlay": {
+    "spread_points": 2.1,
+    "slippage_points_per_fill": 1.0,
+    "reference_round_trip_friction_points": 4.1,
+    "purpose": "reported three-day p99 spread sensitivity, not a population tail bound"
+  },
+  "quote_basis": "Dukascopy bid OHLC; simulate both executable sides",
+  "long_fills": "entry=bid+spread+adverse entry slip; exit=bid-adverse exit slip",
+  "short_fills": "entry=bid-adverse entry slip; exit=bid+spread+adverse exit slip",
+  "short_stop_trigger": "ask, not bid; constant scenario ask=bid+scenario spread is a modeling approximation",
+  "long_stop_trigger": "bid",
+  "spread_accounting": "One full spread per reference round trip under constant-spread bid-series convention; do not charge two full spreads or subtract again from actual fill-to-fill P&L",
+  "slippage_accounting": "Apply one adverse point per entry AND exit in base, including exit orders; 2x/3x scale both spread and slippage. No favorable fill credit. This is an unverified conservative policy derived from tiny absolute-deviation sample, NOT measured expected adverse slippage or worst-case loss.",
+  "point_value": "10 USD per full point at 1.00 lot, from supplied static specs; live specs not independently reverified",
+  "latency": {
+    "reported_mean_ms": 258.8,
+    "two_shown_mean_ms": 301.524,
+    "handling": "Record as diagnostic only. Minute candles cannot resolve ~0.26s timing. Do not separately charge a made-up latency dollar cost. Additional one-full-bar entry-delay robustness is a coarse stress, NOT a conversion of milliseconds to bars."
+  },
+  "gaps_and_orders": "Retain adverse gap fills and pessimistic stop-first OHLC ordering. No assumption stop loss caps loss. Limit/fill microstructure is not established by the supplied logs; adverse target-exit slippage is a conservative scenario, not a claim about guaranteed limit execution.",
+  "risk_and_size": "Research stop distance and lot rounding must use executable entry and modeled exit friction. Larger lots' slippage is not calibrated by 0.01-lot observations. No live risk size chosen.",
+  "holdout_quarantine": {
+    "known_execution_calibration_date": "2026-10-22",
+    "policy": "Exclude October 22 and ALL spread/execution calibration dates from untouched final-test observations. Other sampling dates are not supplied; collect the date list before opening/finalizing holdout. Remaining post-June-26 data stay unopened. Do not treat manual execution fills as evaluation of the eight strategy candidates."
+  },
+  "backtest_now": false,
+  "new_market_prices_downloaded": false,
+  "pending_not_needed_to_wrap_provisional_cost_step": [
+    "Dates of all three-day spread/execution samples before holdout finalization.",
+    "More time-synchronized bid/ask and fill observations, especially open, close and volatile/news periods, for later calibration.",
+    "History-adjusted DSR remains limited by missing old-strategy returns; do not claim exactness."
+  ],
+  "limitations": [
+    "User's three-day summary is not raw data; sample count, serial dependence and p99 uncertainty are unknown.",
+    "Four unsigned absolute deviations can include timestamp error and intervening quote movement; they do not identify adverse slippage.",
+    "No-request-time quote accompanies the shown journal; journal fill prices alone cannot measure slippage.",
+    "2.1 spread and 1-point slippage are not tail bounds; stress scenarios do not cap actual losses.",
+    "Constant spread misses intrabar widening and asymmetric ask/bid extrema.",
+    "Minute next-open simulation cannot reproduce subsecond queueing or actual execution.",
+    "Current demo conditions may differ from historical/live conditions.",
+    "No strategy profitability, market backtest, or prop pass probability was computed."
+  ]
+}

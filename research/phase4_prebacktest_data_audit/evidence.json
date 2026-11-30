@@ -1,0 +1,284 @@
+{
+  "source_sha256": "2bd6b3ed92833d945f0d727e22f2306ee015053956ae9f4aa32ab7e30c7440f9",
+  "rows": 552092,
+  "columns": [
+    "timestamp",
+    "open",
+    "high",
+    "low",
+    "close"
+  ],
+  "first_timestamp": "2021-01-04 09:30:00",
+  "last_timestamp": "2026-06-25 16:00:00",
+  "parsed_timestamp_failures": 0,
+  "duplicate_timestamps": 0,
+  "monotonic": true,
+  "null_cells": 0,
+  "nonfinite_price_cells": 0,
+  "nonpositive_price_cells": 0,
+  "invalid_OHLC_rows": 0,
+  "file_dates": 1412,
+  "rows_per_file_date_counts": {
+    "391": 1412
+  },
+  "cash_session_count": 1375,
+  "closed_date_count": 37,
+  "closed_dates": [
+    "2021-01-18",
+    "2021-02-15",
+    "2021-05-31",
+    "2021-07-05",
+    "2021-09-06",
+    "2021-11-25",
+    "2022-01-17",
+    "2022-02-21",
+    "2022-05-30",
+    "2022-06-20",
+    "2022-07-04",
+    "2022-09-05",
+    "2022-11-24",
+    "2023-01-16",
+    "2023-02-20",
+    "2023-05-29",
+    "2023-06-19",
+    "2023-09-04",
+    "2023-11-23",
+    "2024-01-15",
+    "2024-02-19",
+    "2024-05-27",
+    "2024-06-19",
+    "2024-07-04",
+    "2024-09-02",
+    "2024-11-28",
+    "2025-01-20",
+    "2025-02-17",
+    "2025-05-26",
+    "2025-06-19",
+    "2025-07-04",
+    "2025-09-01",
+    "2025-11-27",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19"
+  ],
+  "missing_cash_sessions": [],
+  "total_missing_cash_minutes": 0,
+  "early_close_sessions_in_file": 10,
+  "row_disposition": {
+    "kept_cash": 534450,
+    "cash_closed_date": 14467,
+    "outside_early_close": 1810,
+    "normal_16_00_opening_bar": 1365
+  },
+  "cash_flat_OHLC_bar_count": 283,
+  "one_minute_cash_close_changes_over_1_percent_flagged_not_deleted": 17,
+  "calendar_package_version": "4.13.2",
+  "calendar_note": "XNYS common US cash calendar, verified against Nasdaq hours and Carter 2025 closure; this is not a CFD tradability calendar.",
+  "pasted_filter_bug": {
+    "START_expression": "960+30",
+    "evaluates_to_minutes": 990,
+    "actual_time": "16:30",
+    "END_expression": "1660",
+    "correct_cash_open_expression": "9*60+30",
+    "correct_regular_close_expression": "16*60",
+    "file_disagrees_with_buggy_paste": true
+  },
+  "quote_provenance": "User download notes specify usatechidxusd, bid, no volumes, UTC imports converted to New York. Verify independently using historical archives.",
+  "cost_input_status": "No bid/ask spread or volume in supplied CSV. Broker baseline spread/slippage and exact Stellar Lite index commission remain unverified.",
+  "no_market_strategy_scored": true,
+  "holdout_price_rows_read": 0,
+  "source_spot_checks": [
+    {
+      "day": "2024-03-08",
+      "url": "https://datafeed.dukascopy.com/datafeed/USATECHIDXUSD/2024/02/08/BID_candles_min_1.bi5",
+      "csv_rows": 391,
+      "archive_rows": 1440,
+      "aligned_nonmissing_rows": 391,
+      "matching_scale": 1000,
+      "maximum_OHLC_absolute_error": 0.0,
+      "verified": true,
+      "source_sha256": "b01590357d0a6fca1a29f6b7b5fc3222d8a0f0ccf5a884942c3c16675ae883a9"
+    },
+    {
+      "day": "2024-03-11",
+      "url": "https://datafeed.dukascopy.com/datafeed/USATECHIDXUSD/2024/02/11/BID_candles_min_1.bi5",
+      "csv_rows": 391,
+      "archive_rows": 1440,
+      "aligned_nonmissing_rows": 391,
+      "matching_scale": 1000,
+      "maximum_OHLC_absolute_error": 0.0,
+      "verified": true,
+      "source_sha256": "46ce85b7f064529066f08e1533d31be095807353ee946fc29cef1789a9cd12d4"
+    },
+    {
+      "day": "2025-01-06",
+      "url": "https://datafeed.dukascopy.com/datafeed/USATECHIDXUSD/2025/00/06/BID_candles_min_1.bi5",
+      "csv_rows": 391,
+      "archive_rows": 1440,
+      "aligned_nonmissing_rows": 391,
+      "matching_scale": 1000,
+      "maximum_OHLC_absolute_error": 0.0,
+      "verified": true,
+      "source_sha256": "3b98fc667d0e18bf54c3dec6def8efc3d105a9942e46d6c12f9dbccbaefcd713"
+    },
+    {
+      "day": "2025-07-07",
+      "url": "https://datafeed.dukascopy.com/datafeed/USATECHIDXUSD/2025/06/07/BID_candles_min_1.bi5",
+      "csv_rows": 391,
+      "archive_rows": 1440,
+      "aligned_nonmissing_rows": 391,
+      "matching_scale": 1000,
+      "maximum_OHLC_absolute_error": 0.0,
+      "verified": true,
+      "source_sha256": "8e24469c802a386812add37b1554b11dddb046f02e92f6a66f9db48ed10ba264"
+    }
+  ],
+  "execution_arithmetic": {
+    "specification_status": "Arithmetic validated against supplied static specs; current broker terms unverified.",
+    "USD_per_point_per_1_lot": 10.0,
+    "USD_per_point_per_0_01_lot": 0.1,
+    "checks": [
+      "Tick value / tick size = $10 per full index point per 1.00 lot",
+      "Bid-only long charges entry spread once, not twice",
+      "Bid-only short charges exit spread once, not twice",
+      "Mid-price path charges half entry plus half exit spread",
+      "Both directions' dollar P&L agrees with points \u00d7 $/point \u00d7 lots",
+      "0.01 CFD lot has $0.10 exposure per full point, not $0.10 per 0.01 tick",
+      "Short stop uses ask; a bid-only trigger can miss a real stop",
+      "10,000 random side/size/spread/slippage cases agree with independent total-friction identity"
+    ],
+    "random_arithmetic_property_cases": 10000,
+    "illustrative_lot_examples": [
+      {
+        "stop_points": 10,
+        "illustrative_risk_budget_USD": 12.5,
+        "feasible_lots_before_costs": 0.12,
+        "planned_stop_loss_USD": 12.0,
+        "minimum_lot_stop_loss_USD": 1.0
+      },
+      {
+        "stop_points": 20,
+        "illustrative_risk_budget_USD": 12.5,
+        "feasible_lots_before_costs": 0.06,
+        "planned_stop_loss_USD": 12.0,
+        "minimum_lot_stop_loss_USD": 2.0
+      },
+      {
+        "stop_points": 50,
+        "illustrative_risk_budget_USD": 12.5,
+        "feasible_lots_before_costs": 0.02,
+        "planned_stop_loss_USD": 10.0,
+        "minimum_lot_stop_loss_USD": 5.0
+      },
+      {
+        "stop_points": 100,
+        "illustrative_risk_budget_USD": 12.5,
+        "feasible_lots_before_costs": 0.01,
+        "planned_stop_loss_USD": 10.0,
+        "minimum_lot_stop_loss_USD": 10.0
+      }
+    ],
+    "illustrative_friction_sensitivity": [
+      {
+        "stop_points": 10,
+        "illustrative_total_friction_points": 1,
+        "friction_R": 0.1,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 10,
+        "illustrative_total_friction_points": 2,
+        "friction_R": 0.2,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 10,
+        "illustrative_total_friction_points": 4,
+        "friction_R": 0.4,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 20,
+        "illustrative_total_friction_points": 1,
+        "friction_R": 0.05,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 20,
+        "illustrative_total_friction_points": 2,
+        "friction_R": 0.1,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 20,
+        "illustrative_total_friction_points": 4,
+        "friction_R": 0.2,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 50,
+        "illustrative_total_friction_points": 1,
+        "friction_R": 0.02,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 50,
+        "illustrative_total_friction_points": 2,
+        "friction_R": 0.04,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 50,
+        "illustrative_total_friction_points": 4,
+        "friction_R": 0.08,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 100,
+        "illustrative_total_friction_points": 1,
+        "friction_R": 0.01,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 100,
+        "illustrative_total_friction_points": 2,
+        "friction_R": 0.02,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      },
+      {
+        "stop_points": 100,
+        "illustrative_total_friction_points": 4,
+        "friction_R": 0.04,
+        "note": "Sensitivity example, NOT a measured broker baseline."
+      }
+    ],
+    "spread_slippage_warning": "Ask OHLC is not recovered from bid OHLC. Short-stop ask triggers and intrabar fills need executable-side modeling. Spread/latency cannot be inferred from this CSV."
+  },
+  "comparison_plan": [
+    {
+      "grain": "reason for excluded rows",
+      "population": "all supplied rows",
+      "unit": "minute bars",
+      "finding": "Calendar and opening-bar boundary violations must be removed before cash-session research",
+      "derivation": "Mutually exclusive row labels, independent calendar cross-check",
+      "disposition": "chart",
+      "reason": "Show the material sources of non-cash contamination without price/performance analysis."
+    }
+  ],
+  "final_reconciliation_checks": [
+    "Derived row count independently matches audited retained population",
+    "Expected full/short-session minute arithmetic cross-foots independently",
+    "Holiday removal count independently cross-foots",
+    "Early-close removal count independently cross-foots",
+    "Original and derived populations reconcile",
+    "All four historical archive checks exact at all compared OHLC values",
+    "No reserved-period timestamp in derived data",
+    "No duplicated derived timestamp",
+    "No null or impossible OHLC in original",
+    "Every retained price equals the original; only calendar rows removed"
+  ],
+  "derived_data_sha256": "193cf8d90ca8d740e1b3f15c654822c8394bcf13a904eec2a16c617dbfe9ff89",
+  "archive_compared_candles": 1564,
+  "status": "Data audit and execution arithmetic complete; realistic broker cost baseline remains unverified. No strategy backtest performed."
+}

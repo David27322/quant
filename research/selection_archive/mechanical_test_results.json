@@ -1,0 +1,196 @@
+{
+  "status": "passed",
+  "check_count": 60,
+  "checks": [
+    "Exactly eight unique candidates",
+    "Four historical plus eight new equals raw planning count twelve",
+    "ORB-15-1R: first breakout enters next bar, not range or signal bar",
+    "ORB-15-1R: exact predeclared target distance",
+    "ORB-15-1R: long/short mirror symmetry",
+    "ORB-15-1R: R outcome invariant under price-unit scaling",
+    "ORB-15-2R: first breakout enters next bar, not range or signal bar",
+    "ORB-15-2R: exact predeclared target distance",
+    "ORB-15-2R: long/short mirror symmetry",
+    "ORB-15-2R: R outcome invariant under price-unit scaling",
+    "ORB-30-1R: first breakout enters next bar, not range or signal bar",
+    "ORB-30-1R: exact predeclared target distance",
+    "ORB-30-1R: long/short mirror symmetry",
+    "ORB-30-1R: R outcome invariant under price-unit scaling",
+    "ORB-30-2R: first breakout enters next bar, not range or signal bar",
+    "ORB-30-2R: exact predeclared target distance",
+    "ORB-30-2R: long/short mirror symmetry",
+    "ORB-30-2R: R outcome invariant under price-unit scaling",
+    "LATE-60-0: correct close-relative entry",
+    "LATE-60-0: fixed completed morning-range stop",
+    "LATE-60-0: time exit five minutes before close",
+    "LATE-60-0: early-close entry and exit shift together",
+    "LATE-60-0.25: correct close-relative entry",
+    "LATE-60-0.25: fixed completed morning-range stop",
+    "LATE-60-0.25: time exit five minutes before close",
+    "LATE-60-0.25: early-close entry and exit shift together",
+    "LATE-30-0: correct close-relative entry",
+    "LATE-30-0: fixed completed morning-range stop",
+    "LATE-30-0: time exit five minutes before close",
+    "LATE-30-0: early-close entry and exit shift together",
+    "LATE-30-0.25: correct close-relative entry",
+    "LATE-30-0.25: fixed completed morning-range stop",
+    "LATE-30-0.25: time exit five minutes before close",
+    "LATE-30-0.25: early-close entry and exit shift together",
+    "Ambiguous bar hitting stop and target fills stop first",
+    "Gap beyond stop can lose more than 1R",
+    "Gap beyond target receives no optimistic price improvement",
+    "Invalid first entry consumes opportunity; no later retry",
+    "No breakout means no ORB trade",
+    "ORB signal whose next-bar entry is 11:00 is rejected",
+    "Zero range skips without division by zero",
+    "Missing session candle is flagged, not silently filled",
+    "Impossible OHLC rejected",
+    "Fewer than 21 prior closes rejects late signal",
+    "Current/future daily close cannot leak into signal history",
+    "Zero historical volatility skips cleanly",
+    "Exactly zero late signal does not force a trade",
+    "Positive threshold suppresses a tiny late signal",
+    "Future-candle perturbation cannot change late entry/side/initial stop",
+    "Future-candle perturbation cannot change ORB entry/side/initial stop",
+    "Consecutive-session invocation resets signal/range/position",
+    "DST-aware 09:30 open on 2025-01-06",
+    "DST-aware 09:30 open on 2025-07-07",
+    "DST-aware 09:30 open on 2026-03-06",
+    "DST-aware 09:30 open on 2026-03-09",
+    "Signed P&L/units/cost identity side=1 exit=102",
+    "Signed P&L/units/cost identity side=-1 exit=98",
+    "Signed P&L/units/cost identity side=1 exit=98",
+    "Signed P&L/units/cost identity side=-1 exit=102",
+    "Holdout and market backtest access remain disabled"
+  ],
+  "examples": [
+    {
+      "candidate": "ORB-15-1R",
+      "synthetic_logic_example": {
+        "status": "trade",
+        "entry_time": "2025-01-06 09:46:00-05:00",
+        "exit_time": "2025-01-06 09:47:00-05:00",
+        "side": 1,
+        "entry": 101.0,
+        "stop": 90.0,
+        "target": 112.0,
+        "exit": 90.0,
+        "exit_reason": "stop",
+        "gross_R": -1.0
+      }
+    },
+    {
+      "candidate": "ORB-15-2R",
+      "synthetic_logic_example": {
+        "status": "trade",
+        "entry_time": "2025-01-06 09:46:00-05:00",
+        "exit_time": "2025-01-06 09:47:00-05:00",
+        "side": 1,
+        "entry": 101.0,
+        "stop": 90.0,
+        "target": 123.0,
+        "exit": 90.0,
+        "exit_reason": "stop",
+        "gross_R": -1.0
+      }
+    },
+    {
+      "candidate": "ORB-30-1R",
+      "synthetic_logic_example": {
+        "status": "trade",
+        "entry_time": "2025-01-06 10:01:00-05:00",
+        "exit_time": "2025-01-06 15:55:00-05:00",
+        "side": 1,
+        "entry": 101.0,
+        "stop": 90.0,
+        "target": 112.0,
+        "exit": 95.0,
+        "exit_reason": "time",
+        "gross_R": -0.5454545454545454
+      }
+    },
+    {
+      "candidate": "ORB-30-2R",
+      "synthetic_logic_example": {
+        "status": "trade",
+        "entry_time": "2025-01-06 10:01:00-05:00",
+        "exit_time": "2025-01-06 15:55:00-05:00",
+        "side": 1,
+        "entry": 101.0,
+        "stop": 90.0,
+        "target": 123.0,
+        "exit": 95.0,
+        "exit_reason": "time",
+        "gross_R": -0.5454545454545454
+      }
+    },
+    {
+      "candidate": "LATE-60-0",
+      "synthetic_logic_example": {
+        "status": "trade",
+        "entry_time": "2025-01-06 15:00:00-05:00",
+        "exit_time": "2025-01-06 15:55:00-05:00",
+        "side": 1,
+        "entry": 95.0,
+        "stop": 85.0,
+        "target": null,
+        "exit": 95.0,
+        "exit_reason": "time",
+        "gross_R": 0.0
+      }
+    },
+    {
+      "candidate": "LATE-60-0.25",
+      "synthetic_logic_example": {
+        "status": "trade",
+        "entry_time": "2025-01-06 15:00:00-05:00",
+        "exit_time": "2025-01-06 15:55:00-05:00",
+        "side": 1,
+        "entry": 95.0,
+        "stop": 85.0,
+        "target": null,
+        "exit": 95.0,
+        "exit_reason": "time",
+        "gross_R": 0.0
+      }
+    },
+    {
+      "candidate": "LATE-30-0",
+      "synthetic_logic_example": {
+        "status": "trade",
+        "entry_time": "2025-01-06 15:30:00-05:00",
+        "exit_time": "2025-01-06 15:55:00-05:00",
+        "side": 1,
+        "entry": 95.0,
+        "stop": 85.0,
+        "target": null,
+        "exit": 95.0,
+        "exit_reason": "time",
+        "gross_R": 0.0
+      }
+    },
+    {
+      "candidate": "LATE-30-0.25",
+      "synthetic_logic_example": {
+        "status": "trade",
+        "entry_time": "2025-01-06 15:30:00-05:00",
+        "exit_time": "2025-01-06 15:55:00-05:00",
+        "side": 1,
+        "entry": 95.0,
+        "stop": 85.0,
+        "target": null,
+        "exit": 95.0,
+        "exit_reason": "time",
+        "gross_R": 0.0
+      }
+    }
+  ],
+  "market_data_read": false,
+  "limits": [
+    "Unit tests exercise synthetic bar rules, not market profitability or execution realism.",
+    "Synthetic session dates/close times are fixture inputs, not a production holiday calendar.",
+    "This minimal rule harness is not a production broker backtester.",
+    "Minute open fills, bid/ask basis, queueing, slippage and latency still require real-data-stage verification.",
+    "One R is planned risk, not a guaranteed maximum loss; tested gap losses can exceed one R."
+  ]
+}

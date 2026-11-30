@@ -1,0 +1,56 @@
+{
+  "historical_data": {
+    "provider": "Dukascopy",
+    "symbol": "USATECHIDXUSD",
+    "download_code": "usatechidxusd",
+    "quote_basis": "BID opening-labelled minute bars",
+    "session_zone": "America/New_York",
+    "rows": 534450,
+    "sessions": 1375,
+    "last_session": "2026-06-25",
+    "sha256": "193cf8d90ca8d740e1b3f15c654822c8394bcf13a904eec2a16c617dbfe9ff89"
+  },
+  "measurement_environment": {
+    "intended_firm_user_reported": "FundedNext",
+    "planned_program_not_confirmed_measurement_account": "Stellar Lite 2-step 5k",
+    "earlier_environment_user_reported": "14-day trial account, MetaTrader 5 / MetaEditor 5 installed",
+    "current_broker_legal_entity": "UNKNOWN",
+    "exact_server_label": "UNKNOWN",
+    "current_account_type_and_demo_trial_live_status": "UNKNOWN",
+    "exact_symbol_in_measurement_terminal": "UNKNOWN; US100/NDX100 labels do not verify exact symbol or suffix",
+    "server_UTC_offset_and_DST_history": "UNVERIFIED",
+    "live_contract_specs_volume_grid_min_lot_tick_point_value_margin": "NOT INDEPENDENTLY VERIFIED"
+  },
+  "calibration_dates": {
+    "confirmed_exposed_dates": [
+      "2026-10-22"
+    ],
+    "other_sampling_dates": "UNAVAILABLE; all three spread/journal sampling dates and timezones required, do not infer consecutive dates",
+    "source": "Frozen execution_cost_v1.json; three-day summary, one of three journals supplied historically; full raw synchronized logs unavailable here"
+  },
+  "older_returns": {
+    "status": "UNAVAILABLE",
+    "minimum_trials_to_carry": 4,
+    "do_not_reconstruct": true
+  },
+  "frozen_costs": {
+    "base_spread_points": 1.8,
+    "base_adverse_points_each_fill": 1.0,
+    "commission_USD": 0,
+    "roundtrip_reference_points": [
+      3.8,
+      7.6,
+      11.4
+    ],
+    "overlay_reference_points": 4.1,
+    "provisional_not_calibrated_tail_bounds": true,
+    "already_embedded_in_fills": true
+  },
+  "needed_from_user": [
+    "All calibration dates with timezone, including prior sampling/execution dates",
+    "Non-secret exact broker/server label and account environment (trial/demo/live, program)",
+    "Exact terminal symbol including suffix and symbol-specification screenshot/export",
+    "Available synchronized bid/ask/order/fill timestamps and logs; remove personal identifiers",
+    "Older trial return streams only if genuinely recovered; otherwise keep unavailable"
+  ]
+}

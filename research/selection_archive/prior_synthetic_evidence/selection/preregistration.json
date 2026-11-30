@@ -1,0 +1,10 @@
+{
+  "status":"frozen before simulation",
+  "seed":20261019,
+  "market_data_access":"none",
+  "core":{"rounds_per_case":10000,"candidate_count":12,"days":[250,500,1000],"noise":["normal","variance-standardized Student-t5 factors"],"dependence":["independent","3 clusters of 4, within-cluster correlation 0.8"],"edges":["all true annual Sharpe 0","first 4 candidates true annual Sharpe 1, remaining 8 zero"],"daily_volatility":0.01,"annualization_days":252},
+  "null_reference":{"rounds_per_case":10000,"independent_seed_stream":true,"match_T_noise_and_cross_candidate_dependence":true,"no_parameter_tuning":true},
+  "diagnostics":["single planted annual Sharpe 1 at T500 normal independent","AR1 coefficient 0.3, null, T500 normal independent, deliberately evaluated against iid null reference"],
+  "selection":{"rank_metric":"daily mean / sample standard deviation, annualized only for reporting","DSR":0.95,"PBO_max":0.30,"empirical_null_p_max":0.05,"CPCV_positive_paths_min":4,"CSCV_blocks":10,"CSCV_splits":252,"CPCV_groups":6,"CPCV_test_groups":2,"CPCV_splits":15,"CPCV_paths":5,"event_intervals":"[day, day+1), half-open","embargo_days":5},
+  "notes":["Synthetic planted-edge variants reuse the same noise for paired comparisons; rounds are independent within a case, not between edge cases.","DSR uses raw N=12 and observed cross-trial Sharpe variance; effective-N calculations are diagnostic only.","Full gate means DSR + PBO + null comparison + 4/5 positive CPCV paths; it is not an edge guarantee and excludes a real-market parameter-plateau assessment.","PBO and CPCV splits/paths are dependent; they do not multiply the independent sample size.","Five-day embargo is an illustrative policy, not a universal standard; overlapping five-day event purging is additionally unit-tested.","No cutoff will be optimized after viewing results; synthetic simulations do not consume the future real-strategy trial budget."]
+}

@@ -1,0 +1,118 @@
+{
+  "status": "frozen before mechanical tests; no market data permitted in this step",
+  "version": "selection-v1",
+  "historical_local_trials_at_least": 4,
+  "new_trial_cap": 8,
+  "raw_local_planning_count": 12,
+  "instrument": "US100/NDX100, exact provider/broker mapping to be audited later",
+  "timezone": "America/New_York",
+  "development_exposure_through": "2026-06-26",
+  "reserved_holdout_start": "2026-06-27",
+  "holdout_access_now": false,
+  "market_backtest_now": false,
+  "candidates": [
+    {
+      "id": "ORB-15-1R",
+      "family": "ORB",
+      "range_minutes": 15,
+      "target_R": 1,
+      "stop": "opposite completed opening-range boundary"
+    },
+    {
+      "id": "ORB-15-2R",
+      "family": "ORB",
+      "range_minutes": 15,
+      "target_R": 2,
+      "stop": "opposite completed opening-range boundary"
+    },
+    {
+      "id": "ORB-30-1R",
+      "family": "ORB",
+      "range_minutes": 30,
+      "target_R": 1,
+      "stop": "opposite completed opening-range boundary"
+    },
+    {
+      "id": "ORB-30-2R",
+      "family": "ORB",
+      "range_minutes": 30,
+      "target_R": 2,
+      "stop": "opposite completed opening-range boundary"
+    },
+    {
+      "id": "LATE-60-0",
+      "family": "late-session momentum",
+      "entry_minutes_before_close": 60,
+      "signal_threshold_daily_vol": 0
+    },
+    {
+      "id": "LATE-60-0.25",
+      "family": "late-session momentum",
+      "entry_minutes_before_close": 60,
+      "signal_threshold_daily_vol": 0.25
+    },
+    {
+      "id": "LATE-30-0",
+      "family": "late-session momentum",
+      "entry_minutes_before_close": 30,
+      "signal_threshold_daily_vol": 0
+    },
+    {
+      "id": "LATE-30-0.25",
+      "family": "late-session momentum",
+      "entry_minutes_before_close": 30,
+      "signal_threshold_daily_vol": 0.25
+    }
+  ],
+  "conventions": {
+    "bar_timestamp": "opening time of one-minute bar",
+    "range": "half-open [09:30,range_end), completed bars only",
+    "ORB_entry": "first close outside range, following bar open strictly before 11:00; first signal consumes daily opportunity even if entry invalid",
+    "late_signal": "log(today 09:59 bar close / prior scheduled RTH session close)",
+    "late_volatility": "sample SD, ddof=1, of prior 20 completed daily close-to-close log returns; requires 21 prior closes",
+    "late_filter": "absolute log signal divided by daily volatility strictly greater than threshold",
+    "late_stop": "distance equals completed 09:30-10:00 high minus low",
+    "late_target": null,
+    "exit": "open five minutes before scheduled cash-session close",
+    "early_close": "offset all close-relative times from official scheduled close",
+    "directions": "symmetric long and short",
+    "max_trades_per_session_per_candidate": 1,
+    "entry_past_planned_stop": "skip session; no second attempt",
+    "zero_range_or_invalid_volatility": "skip and log",
+    "missing_required_candle": "exclude entire affected candidate-session and log; never silently forward-fill",
+    "same_bar_stop_target": "stop first unless independent tick data resolve chronology, fixed before results",
+    "gap_through_stop": "fill at worse executable open, not guaranteed stop price",
+    "gap_beyond_target": "limit fill capped at target, no favorable gap credit",
+    "sizing": "constant dollar risk per trade on fixed reference capital; no compounding or prop optimization",
+    "price_basis": "minute OHLC for rule logic; provider quote basis and execution-side costs must be validated before market backtest"
+  },
+  "decision_rules": {
+    "metric": "net daily Sharpe at common fixed reference risk, including zero-trade eligible sessions",
+    "DSR_min": 0.95,
+    "PBO_max": 0.3,
+    "familywise_null_p_max": 0.05,
+    "CPCV_positive_selection_paths_min_of_5": 4,
+    "coarse_plateau": "at least 3/4 family configurations positive base-cost expectancy; not sufficient alone",
+    "costs": "evidence-based base plus predeclared 2x and 3x stress; no fabricated baseline",
+    "stress_gate": "positive net expectancy at 2x costs; report 3x outcome without selecting rules from it",
+    "survivor_choice": "prefer a family with a robust neighborhood; among its gate-passing configurations choose highest development net daily Sharpe; never rank on reserved holdout",
+    "ties": "tie at displayed 0.01 annual-Sharpe precision: use predeclared candidate order, not hidden decimals",
+    "portfolio": "not fitted in this round; requires a reserved trial/validation budget later",
+    "none_qualify": "stop, do not relax rules or expand grid"
+  },
+  "unresolved_before_market_execution": [
+    "verify data integrity, provider timestamp/quote basis and executable cost model",
+    "freeze walk-forward and null-resampling details based on calendar/observation coverage without looking at candidate performance",
+    "historical return series are unavailable: real DSR accounting is incomplete unless recovered or a defensible conservative sensitivity model is specified; raw count alone is insufficient",
+    "user confirmed no testing after June 26; continue to keep later prices unopened and avoid using their known market narrative in design",
+    "short final holdout cannot establish multi-regime long-run Sharpe"
+  ],
+  "validation_plan": {
+    "walk_forward": "24 calendar months training, next 6 calendar months validation, rolling forward by 6 months; first validation 2023-01-01 through 2023-06-30; last validation truncated at 2026-06-26. Previously exposed history, not a pristine final test. Missing/invalid data trigger QA, not silent removal of weak folds.",
+    "CSCV": "10 consecutive approximately equal development blocks, all 252 directed five/five partitions. Exact block sizes recorded; purge real event overlap before scoring.",
+    "CPCV": "6 consecutive groups, all 15 two-group test combinations, 5 dependent selection paths; select configuration using training rows only; report 10th/50th/90th path Sharpe and fixed-candidate results separately.",
+    "null": "10000 synchronized block-resampling rounds of centered daily candidate P&L; 5-session blocks by default, 20-session sensitivity. Preserve cross-candidate dependence. These are proposed dependence sensitivities, not a theorem that either block length is sufficient. Freeze the precise implementation before computing strategy results. Historical missing return series mean the full historical search is not automatically covered.",
+    "holdout": "Reserve all available data from 2026-06-27 onward; no inspection now. Freeze one final candidate and all acceptance rules before access. On the one-time test require positive base and 2x net expectancy plus a positive one-sided 95% block-bootstrap lower bound on mean net daily P&L before calling the independent mean-return check passed. Wide intervals imply inconclusive, not demonstrated absence of edge. No adaptive strategy changes or second look at that same holdout; any new confirmation needs genuinely new data.",
+    "overlap_warning": "Same-index intraday trades can remain serially dependent even without overnight positions. Purging, embargo and null design must follow actual information/trade horizons, not the prior illustrative synthetic five-day embargo."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "purpose": "Independent synthetic model check, not historical strategy",
+  "seed": 20261108,
+  "replications": 20000,
+  "sample_weeks": 623,
+  "blocks": 12,
+  "block_lengths": [
+    52,
+    52,
+    52,
+    52,
+    52,
+    52,
+    52,
+    52,
+    52,
+    52,
+    52,
+    51
+  ],
+  "statistic": "equal-weighted 12 contiguous-block means; one-sided t_11 lower bound > 0 plus mean >= 5 for combined gate",
+  "critical_95_t_df11": 1.795884819,
+  "marginal_weekly_sd_usd": 40.0,
+  "burn_in": 300,
+  "models": [
+    {
+      "rho": 0.0,
+      "innovation": "normal",
+      "results": {
+        "0.0": {
+          "reject_zero": 0.05035,
+          "pass_both": 0.00115
+        },
+        "5.0": {
+          "reject_zero": 0.9017,
+          "pass_both": 0.5093
+        },
+        "10.0": {
+          "reject_zero": 1.0,
+          "pass_both": 0.9989
+        }
+      }
+    },
+    {
+      "rho": 0.3,
+      "innovation": "normal",
+      "results": {
+        "0.0": {
+          "reject_zero": 0.0525,
+          "pass_both": 0.0118
+        },
+        "5.0": {
+          "reject_zero": 0.6958,
+          "pass_both": 0.4926
+        },
+        "10.0": {
+          "reject_zero": 0.99595,
+          "pass_both": 0.98825
+        }
+      }
+    },
+    {
+      "rho": 0.6,
+      "innovation": "normal",
+      "results": {
+        "0.0": {
+          "reject_zero": 0.0515,
+          "pass_both": 0.0401
+        },
+        "5.0": {
+          "reject_zero": 0.441,
+          "pass_both": 0.40965
+        },
+        "10.0": {
+          "reject_zero": 0.9044,
+          "pass_both": 0.8969
+        }
+      }
+    },
+    {
+      "rho": 0.9,
+      "innovation": "normal",
+      "results": {
+        "0.0": {
+          "reject_zero": 0.0663,
+          "pass_both": 0.0662
+        },
+        "5.0": {
+          "reject_zero": 0.20485,
+          "pass_both": 0.2047
+        },
+        "10.0": {
+          "reject_zero": 0.44215,
+          "pass_both": 0.44215
+        }
+      }
+    },
+    {
+      "rho": 0.6,
+      "innovation": "student_t3",
+      "results": {
+        "0.0": {
+          "reject_zero": 0.05165,
+          "pass_both": 0.036
+        },
+        "5.0": {
+          "reject_zero": 0.4579,
+          "pass_both": 0.4122
+        },
+        "10.0": {
+          "reject_zero": 0.9086,
+          "pass_both": 0.9003
+        }
+      }
+    }
+  ],
+  "qualification": "Correlation and distributions assumed, not estimated. Block means can be dependent; nonstationarity, tails beyond t3, long-memory, selection and cost error are not validated. Monte Carlo SE near 5% is about 0.00154."
+}
