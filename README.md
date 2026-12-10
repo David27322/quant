@@ -8,7 +8,8 @@ I implemented the backtesting logic myself, calculated the performance metrics, 
 
 However, rather than simply accepting those results, I wanted to see how sensitive the strategy was to its parameters. So, I deliberately changed the moving averages from 10/50 to 5/20. This produced 39 trades and a return of **−0.74%**. It was a useful way to see how easily results could change with different parameter choices.
 
-Finally, I divided the dataset into two separate periods: an In-Sample (IS) training period covering 2020–2024 and a sealed Out-of-Sample (OOS) testing period covering 2025–2026. The idea was to keep the OOS data untouched during strategy development and avoid using future information to influence the research.
+Finally, I divided the dataset into two separate periods: an In-Sample (IS) training period covering 2020–2024 and a sealed Out-of-Sample (OOS) testing period covering 2025–2026. The idea was to keep the OOS data untouched during strategy development and avoid using future information to influence the research. 
+&nbsp; &nbsp; [Open Google Colab Notebook](https://colab.research.google.com/drive/1vzm7qqJX3rMFn7oty0vlECJIDaoAF9Mn)
 
 ### Phase 2 – RSI Mean Reversion and Statistical Testing
 
@@ -21,6 +22,7 @@ This phase exposed me to several important aspects of quantitative research, par
 Eventually, I decided that the overall approach was still too basic and relied on too many assumptions to justify risking real money on it.
 
 These first two phases were primarily learning exercises. Alongside the practical work, I was also studying quantitative finance and gradually learning the terminology, concepts, and mathematical foundations involved in finance and data science. A book that got me started is, "Quantitative Trading: How to build your own algorithmic trading business" (2nd ed., 2009) by Ernest P. Chan.
+&nbsp; &nbsp; [Open Google Colab Notebook](https://colab.research.google.com/drive/1lY3Z6zXQYmADybnruVKrsUht-GcyoVfL)
 
 ### Phase 3 – Moving to Futures and More Serious Strategy Research
 
