@@ -142,28 +142,5 @@ The heavy detail lives in two files:
 - `backtesting/us100-fhm/ndx_2021..2026.csv` are the raw Dukascopy US100 year files; `usa100_clean.csv` is the 552,092-row master (2021-01-04 → 2026-06-25, RTH, bid).
 - History through 2026-06-26 is development data; post-June-26 prices are reserved. Before any new test, read `research/phase5_handoff/START_HERE.md` — especially the quarantine rules for October 2026 calibration dates.
 
-## Integrity manifests
 
-- `research/phase5_handoff/SHA256SUMS.txt` — 4 evidence ZIPs + handoff files (verified OK at reorganization).
-- `research/execution_cost_frozen_v1/execution_cost_v1.sha256` — frozen cost model (verified OK).
-- `research/selection_archive/spec.sha256` — frozen selection spec (verified OK).
-- Per-package manifests also exist inside the ZIP archives; archive contents are unmodified.
-
-## Reorganization provenance (old → new names)
-
-| Before | After |
-| --- | --- |
-| root `phase3.md`, `handoff.md` | `docs/phase-3/Phase 3 — AI Strategy Factory.md`, `Phase 3.5 — Session Handoff.md` |
-| `Quant-Journey/README.md` | merged into this README (story section) |
-| `Export/` | `research/exports/` (grouped: charts, integrity, dukascopy-cleaning, pre2021-orb-replication, instrument-feasibility, usdjpy-tokyo-fix, fx-weekly-momentum) |
-| `phase3_execution_audit/` | `research/phase4_execution_audit/` |
-| `prebacktest_audit/` | `research/phase4_prebacktest_data_audit/` |
-| `selection_specifications_and_synthetic_verification/` | `research/selection_archive/` |
-| `prop_trading_complete_handoff/` | `research/phase5_handoff/` |
-| `download/` | `backtesting/us100-fhm/` |
-| root `orb_*.py`, `step0_data_prep.py`, `step4_baseline.py`, `NQ_1min_2022_2025.csv`, `data_clean/` | `backtesting/nq-orb/` |
-| root `fhm_backtest.py`, `filter.py`, `trades.csv`, `live_FT.txt` | `backtesting/us100-fhm/` |
-| `competition/` | `backtesting/competition/` |
-
-
-*Working tree of [github.com/David27322/quant](https://github.com/David27322/quant). Historical research only — no trading advice, no live performance claims.*
+### For further details, see the [full research report](https://drive.google.com/file/d/1L5VBsXwKEPErFBZf9-u9YMEKqSAJJBkn/view?usp=sharing).
