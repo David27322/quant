@@ -15,12 +15,14 @@ Nothing here is a trading recommendation. Every number in these folders is a his
 I came to this from discretionary trading and technical analysis, so I began with the simplest thing that can be called a strategy: a 10/50 SMA crossover on five years of EUR/USD daily data from `yfinance`. I wrote the backtest logic myself, computed the metrics, made the charts. It returned **+6.87%** against **−8.50%** for buy-and-hold. For about an hour, I thought I had an edge.
 
 Then I broke it on purpose. Switching the averages to 5/20 produced 39 trades and **−0.74%**. Same data, one small parameter change, opposite result. That lesson — how easily results move with parameters — cost nothing and stayed with me through every later phase. I also split the history into an in-sample period (2020–2024) and a sealed out-of-sample period (2025–2026), and kept my hands off the OOS set.
+<br> [Colab Notebook](https://colab.research.google.com/drive/1vzm7qqJX3rMFn7oty0vlECJIDaoAF9Mn)
 
 ### Phase 2 — RSI, and learning not to trust a green backtest
 
 Phase 2 was an RSI mean-reversion strategy. Of the configurations I tried, a 7-period RSI with 25/75 thresholds looked best — but this time I didn't stop at the equity curve. I added a Monte Carlo permutation test, out-of-sample checks, a fixed-fractional sizing model, and an expanding-window walk-forward.
 
 The conclusion was about the process, not the strategy: the whole approach still leaned on too many assumptions to justify real money. These first two phases were learning exercises, run alongside the theory — Ernest Chan's *Quantitative Trading* was the book that got me started.
+<br> [Colab Notebook](https://colab.research.google.com/drive/1lY3Z6zXQYmADybnruVKrsUht-GcyoVfL)
 
 ### Phase 3 — Futures, ORB, and First-Hour Momentum
 
